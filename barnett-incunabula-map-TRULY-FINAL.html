@@ -1,0 +1,2499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Barnett Incunabula Collection Journey</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="https://d3js.org/topojson.v3.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            font-family: 'EB Garamond', serif;
+            background: linear-gradient(135deg, #f5deb3 0%, #d2b48c 100%);
+            padding: 10px;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        #container {
+            max-width: 2300px; /* Increased from 1900px to fit even larger map */
+            margin: 0 auto;
+            background: #faf8f3;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(1.2em, 4vw, 2.5em);
+            text-align: center;
+            color: #4a3728;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1::before {
+            content: '❧ ';
+            color: #8b4513;
+        }
+        
+        h1::after {
+            content: ' ❧';
+            color: #8b4513;
+        }
+        
+        .subtitle {
+            text-align: center;
+            font-style: italic;
+            color: #6b5344;
+            margin-bottom: 20px;
+            font-size: clamp(0.9em, 2.5vw, 1.1em);
+        }
+        
+        /* Filter Controls */
+        .filter-section {
+            background: #f5f5dc;
+            border-radius: 8px;
+            border: 2px solid #8b4513;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+        
+        .filter-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 15px;
+            cursor: pointer;
+            background: linear-gradient(135deg, #f5deb3 0%, #e5d4a3 100%);
+            transition: background 0.3s ease;
+        }
+        
+        .filter-header:hover {
+            background: linear-gradient(135deg, #e5d4a3 0%, #d5c493 100%);
+        }
+        
+        .filter-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.1em;
+            color: #4a3728;
+            font-weight: 600;
+        }
+        
+        .filter-count {
+            font-family: 'EB Garamond', serif;
+            font-size: 0.85em;
+            color: #8b4513;
+            font-weight: normal;
+            font-style: italic;
+        }
+        
+        .filter-toggle-icon {
+            font-size: 1.2em;
+            color: #8b4513;
+            transition: transform 0.3s ease;
+        }
+        
+        .filter-toggle-icon.expanded {
+            transform: rotate(90deg);
+        }
+        
+        .filter-content {
+            padding: 15px;
+            background: #faf8f3;
+        }
+        
+        .filter-instructions {
+            text-align: center;
+            font-size: 0.95em;
+            color: #4a3728;
+            margin-bottom: 15px;
+            padding: 12px;
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 6px;
+            line-height: 1.5;
+        }
+        
+        .filter-instructions strong {
+            color: #8b4513;
+            font-weight: 600;
+        }
+        
+        .filter-groups {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .filter-group {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .filter-group h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 0.95em;
+            color: #654321;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+        
+        .library-filters {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+        
+        .filter-btn {
+            font-family: 'EB Garamond', serif;
+            padding: 8px 16px;
+            font-size: 0.9em;
+            border: 2px solid #8b4513;
+            border-radius: 5px;
+            background: #fff;
+            color: #4a3728;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .filter-btn:hover {
+            background: #f5deb3;
+        }
+        
+        .filter-btn.active {
+            background: #8b4513;
+            color: #ffd700;
+            font-weight: bold;
+        }
+        
+        .book-filters {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 8px;
+            max-height: 300px;
+            overflow-y: auto;
+            padding: 10px;
+            background: #fff;
+            border-radius: 5px;
+        }
+        
+        .book-filter-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+        
+        .book-filter-item:hover {
+            background: #f5deb3;
+        }
+        
+        .book-filter-item input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+        
+        .book-filter-item label {
+            cursor: pointer;
+            font-size: 0.9em;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .book-symbol {
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+        
+        .filter-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+        
+        .filter-toggle-btn {
+            background: #8b4513;
+            color: #ffd700;
+            padding: 6px 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: 'Cinzel', serif;
+            font-size: 0.85em;
+            transition: all 0.3s ease;
+        }
+        
+        .filter-toggle-btn:hover {
+            background: #654321;
+            transform: translateY(-1px);
+        }
+        
+        #canvas-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(180deg, #5B7FA5 0%, #4B6F95 40%, #3B5F85 100%);
+            border: 5px solid #8B4513;
+            padding: 10px;
+            box-shadow: inset 0 0 40px rgba(139, 69, 19, 0.5), 0 8px 20px rgba(0, 0, 0, 0.4);
+            margin-bottom: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        #loading {
+            text-align: center;
+            padding: 50px;
+            font-size: 1.5em;
+            color: #ffd700;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            font-family: 'Cinzel', serif;
+            padding: 10px 20px;
+            font-size: 0.9em;
+            border: none;
+            border-radius: 5px;
+            background: linear-gradient(135deg, #8B4513 0%, #654321 100%);
+            color: #ffd700;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        button:hover {
+            background: linear-gradient(135deg, #654321 0%, #4a3728 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.4);
+        }
+        
+        button::before {
+            margin-right: 8px;
+        }
+        
+        .btn-pause::before { content: '⏸'; }
+        .btn-reset::before { content: '↻'; }
+        .btn-speed::before { content: '⚡'; }
+        .btn-zoom-in::before { content: '+'; }
+        .btn-zoom-out::before { content: '−'; }
+        .btn-reset-view::before { content: '⌖'; }
+        
+        .instructions {
+            text-align: center;
+            font-size: 0.85em;
+            color: #8b6914;
+            margin-bottom: 10px;
+            font-style: italic;
+        }
+        
+        .legend {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .legend-item {
+            background: #f5f5dc;
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid #8b4513;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .legend-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+        
+        .legend-symbol {
+            font-size: 1.8em;
+            width: 30px;
+            text-align: center;
+        }
+        
+        .legend-title {
+            font-family: 'Cinzel', serif;
+            font-weight: 600;
+            font-size: 0.95em;
+            color: #4a3728;
+        }
+        
+        .legend-details {
+            font-size: 0.85em;
+            color: #6b5344;
+            line-height: 1.4;
+            margin-left: 42px;
+        }
+        
+        .legend-route {
+            margin-top: 5px;
+            font-size: 0.8em;
+            color: #8b6914;
+        }
+        
+        /* Mobile and Responsive Styles */
+        @media (max-width: 768px) {
+            body { padding: 5px; }
+            #container { padding: 10px; }
+            h1 { font-size: 1.5em; margin-bottom: 5px; }
+            .subtitle { font-size: 0.9em; margin-bottom: 10px; }
+            .controls { gap: 5px; }
+            button { padding: 8px 12px; font-size: 0.8em; }
+            .filter-section { padding: 10px; }
+            .filter-groups { flex-direction: column; gap: 15px; }
+            .filter-group { min-width: 100%; }
+            .book-filters { grid-template-columns: 1fr; max-height: 200px; }
+            .legend { grid-template-columns: 1fr; gap: 10px; }
+            .legend-item { padding: 10px; }
+            .instructions { font-size: 0.75em; }
+        }
+        
+        @media (max-width: 480px) {
+            h1::before, h1::after { content: ''; }
+            button { padding: 6px 10px; font-size: 0.75em; }
+            button::before { margin-right: 4px; }
+            .filter-title { font-size: 1em; }
+            .book-filter-item { padding: 4px; }
+            .book-filter-item label { font-size: 0.85em; }
+        }
+        
+        @media (hover: none) and (pointer: coarse) {
+            button { padding: 12px 20px; font-size: 0.95em; }
+            .filter-btn { padding: 10px 18px; min-height: 44px; }
+            .book-filter-item { min-height: 44px; padding: 8px; }
+            .book-filter-item input[type="checkbox"] { width: 22px; height: 22px; }
+        }
+        
+        .book-filters::-webkit-scrollbar { width: 8px; }
+        .book-filters::-webkit-scrollbar-track { background: #f5deb3; border-radius: 4px; }
+        .book-filters::-webkit-scrollbar-thumb { background: #8b4513; border-radius: 4px; }
+        .book-filters::-webkit-scrollbar-thumb:hover { background: #654321; }
+    </style>
+</head>
+<body>
+    <div id="container">
+        <h1>RARE BOOKS JOURNEY TO ONTARIO</h1>
+        <p class="subtitle">From Ancient Greece to Enlightenment Europe to Canadian Archives</p>
+        
+        <!-- Filter Section - Collapsible (starts collapsed) -->
+        <div class="filter-section" id="filterSection">
+            <div class="filter-header" onclick="toggleFilters()">
+                <span class="filter-title">🔍 FILTER BOOKS & LIBRARIES <span class="filter-count" id="filterCount">(15 books shown)</span></span>
+                <span class="filter-toggle-icon" id="filterToggleIcon">▶</span>
+            </div>
+            
+            <div class="filter-content" id="filterContent" style="display: none;">
+                <p class="filter-instructions">
+                    <strong>How to use:</strong> Click a library button to show only those books, OR check/uncheck individual books below. The map and timeline update immediately.
+                </p>
+                
+                <div class="filter-groups">
+                    <!-- Library Filter -->
+                    <div class="filter-group">
+                        <h3>By Library</h3>
+                        <div class="library-filters">
+                            <button class="filter-btn active" onclick="filterByLibrary('all')">All (15)</button>
+                            <button class="filter-btn" onclick="filterByLibrary('london')">London ON (5)</button>
+                            <button class="filter-btn" onclick="filterByLibrary('ottawa')">Ottawa (10)</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Book Filter -->
+                    <div class="filter-group">
+                        <h3>By Individual Books</h3>
+                        <div class="filter-actions">
+                            <button class="filter-toggle-btn" onclick="selectAllBooks()">✓ Select All</button>
+                            <button class="filter-toggle-btn" onclick="deselectAllBooks()">✗ Clear All</button>
+                        </div>
+                        <div class="book-filters" id="bookFilters">
+                            <!-- Will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button class="btn-pause" onclick="togglePause()">PAUSE</button>
+            <button class="btn-reset" onclick="resetAnimation()">RESET</button>
+            <button class="btn-speed" onclick="cycleSpeed()">SPEED: 1X</button>
+            <button class="btn-zoom-in" onclick="zoomIn()">ZOOM IN</button>
+            <button class="btn-zoom-out" onclick="zoomOut()">ZOOM OUT</button>
+            <button class="btn-reset-view" onclick="resetView()">RESET VIEW</button>
+        </div>
+        
+        <p class="instructions">
+            🖱️ <em>Mouse wheel to zoom • Click and drag to pan • Double-click to reset view</em><br>
+            ⌨️ <em>+/- keys to zoom • Arrow keys to pan • 0 to reset</em>
+        </p>
+        
+        <div id="canvas-container">
+            <div id="loading">Loading incunabula journey data...</div>
+        </div>
+        
+        <div class="legend" id="legend"></div>
+    </div>
+
+    <script>
+        // Responsive canvas dimensions
+        function getCanvasDimensions() {
+            const maxWidth = Math.min(2200, window.innerWidth - 30); // Increased from 1800 to 2200
+            const maxHeight = Math.min(1100, window.innerHeight * 0.75); // Increased from 900 to 1100
+            return {
+                width: maxWidth,
+                height: Math.max(550, maxHeight) // Increased min from 500 to 550
+            };
+        }
+        
+        const dims = getCanvasDimensions();
+        let WIDTH = dims.width;
+        let HEIGHT = dims.height;
+        
+        // Filter state
+        let activeLibraryFilter = 'all'; // 'all', 'london', 'ottawa'
+        let activeBookFilters = new Set(); // Set of book IDs that are active
+        let allAgentData = []; // Store all agents for filtering
+        
+        // Animation state
+        let isPaused = false;
+        let speedMultiplier = 1;
+        let agents = [];
+        let worldData = null;
+        
+        // Zoom and pan state
+        let zoomLevel = 0.9;
+        let panX = 0;
+        let panY = 0;
+        let isDragging = false;
+        let lastMouseX = 0;
+        let lastMouseY = 0;
+        const MIN_ZOOM = 0.3;
+        const MAX_ZOOM = 5;
+        
+        // Tooltip state
+        let hoveredTimelineDot = null;
+        
+        // Symbol mapping
+        const symbols = {
+            'circle': '●',
+            'square': '■',
+            'triangle': '▲',
+            'diamond': '◆',
+            'star': '★',
+            'pentagon': '⬟',
+            'hexagon': '⬢',
+            'octagon': '⯃',
+            'heptagon': '⯂',
+            'cross': '✚',
+            'plus': '➕',
+            'heart': '♥',
+            'shield': '🛡',
+            'spike': '✦',
+            'wave': '〰'
+        };
+        
+        // Map projection
+        const projection = d3.geoNaturalEarth1()
+            .scale(415) // Increased from 340 to 415 for larger canvas (2200px)
+            .center([25, 40])
+            .translate([WIDTH / 2, HEIGHT / 2]);
+        
+        // Load journey and metadata
+        // Load journey and metadata from external JSON files
+        async function loadData() {
+            try {
+                const [journeyResponse, metadataResponse] = await Promise.all([
+                    fetch('barnett_incunabula_journeys.json'),
+                    fetch('barnett_incunabula_metadata.json')
+                ]);
+                
+                const journeyData = await journeyResponse.json();
+                const metadata = await metadataResponse.json();
+                
+                return { journeyData, metadata };
+            } catch (error) {
+                console.error('Error loading data:', error);
+                document.getElementById('loading').textContent = 'Error loading journey data. Make sure barnett_incunabula_journeys.json and barnett_incunabula_metadata.json are in the same folder!';
+                return null;
+            }
+        }
+        
+        // Process journey data into paths
+        function processJourneys(journeyData, metadata) {
+            const manuscripts = {};
+            
+            // CRITICAL: Preserve chronological order from JSON!
+            // Object.entries() may reorder, so we preserve the original key order
+            const timeKeys = Object.keys(journeyData);
+            
+            // Group events by manuscript - using original JSON order
+            timeKeys.forEach(time => {
+                const events = journeyData[time];
+                events.forEach(event => {
+                    if (event.manuscript) {
+                        if (!manuscripts[event.manuscript]) {
+                            manuscripts[event.manuscript] = [];
+                        }
+                        manuscripts[event.manuscript].push({
+                            time: time,
+                            location: event.location,
+                            event: event.event,
+                            role: event.role,
+                            coordinates: event.coordinates
+                        });
+                    }
+                    
+                    // Handle multiple manuscripts in single event
+                    if (event.manuscripts) {
+                        event.manuscripts.forEach(ms => {
+                            const msName = typeof ms === 'string' ? ms : ms.name;
+                            if (!manuscripts[msName]) {
+                                manuscripts[msName] = [];
+                            }
+                            manuscripts[msName].push({
+                                time: time,
+                                location: event.location,
+                                event: typeof ms === 'string' ? event.event : ms.event || event.event,
+                                role: event.role,
+                                coordinates: event.coordinates
+                            });
+                        });
+                    }
+                });
+            });
+            
+            // Convert to agent format
+            return Object.entries(manuscripts).map(([id, journey]) => {
+                const meta = metadata[id] || {
+                    title: id,
+                    color: '#999999',
+                    symbol: 'circle'
+                };
+                
+                return {
+                    id,
+                    metadata: meta,
+                    color: meta.color,
+                    symbol: meta.symbol,
+                    journeyPath: journey // JSON is already sorted - don't re-sort!
+                };
+            });
+        }
+        
+        // Control functions
+        // Ottawa books list
+        const ottawaBooks = ['champlain_oeuvres', 'homer_odyssey_dacier', 'etat_de_la_france', 
+                            'marivaux_paysan', 'rousseau_oeuvres', 'pinkerton_geography', 
+                            'casgrain_legendes', 'villeneuve_comedie', 'royal_republic_colony', 
+                            'bourgeois_ecume', 'cervantes_nouvelles_1731'];
+        
+        // Toggle filter section visibility
+        function toggleFilters() {
+            const content = document.getElementById('filterContent');
+            const icon = document.getElementById('filterToggleIcon');
+            
+            if (content.style.display === 'none') {
+                content.style.display = 'block';
+                icon.classList.add('expanded');
+            } else {
+                content.style.display = 'none';
+                icon.classList.remove('expanded');
+            }
+        }
+        
+        // Filter Functions
+        function filterByLibrary(library) {
+            activeLibraryFilter = library;
+            
+            // Update button states
+            document.querySelectorAll('.library-filters .filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Update checkboxes to reflect what will be shown
+            if (library === 'london') {
+                // Uncheck Ottawa books, check London books
+                allAgentData.forEach(agent => {
+                    const checkbox = document.getElementById(`filter-${agent.id}`);
+                    if (checkbox) {
+                        if (ottawaBooks.includes(agent.id)) {
+                            checkbox.checked = false;
+                            activeBookFilters.delete(agent.id);
+                        } else {
+                            checkbox.checked = true;
+                            activeBookFilters.add(agent.id);
+                        }
+                    }
+                });
+            } else if (library === 'ottawa') {
+                // Check Ottawa books, uncheck London books
+                allAgentData.forEach(agent => {
+                    const checkbox = document.getElementById(`filter-${agent.id}`);
+                    if (checkbox) {
+                        if (ottawaBooks.includes(agent.id)) {
+                            checkbox.checked = true;
+                            activeBookFilters.add(agent.id);
+                        } else {
+                            checkbox.checked = false;
+                            activeBookFilters.delete(agent.id);
+                        }
+                    }
+                });
+            } else {
+                // All - check everything
+                allAgentData.forEach(agent => {
+                    const checkbox = document.getElementById(`filter-${agent.id}`);
+                    if (checkbox) {
+                        checkbox.checked = true;
+                        activeBookFilters.add(agent.id);
+                    }
+                });
+            }
+            
+            // Apply filter
+            applyFilters();
+        }
+        
+        function populateBookFilters() {
+            const container = document.getElementById('bookFilters');
+            if (!container || allAgentData.length === 0) return;
+            
+            container.innerHTML = '';
+            
+            allAgentData.forEach(agent => {
+                const item = document.createElement('div');
+                item.className = 'book-filter-item';
+                
+                const checkbox = document.createElement('input');
+                checkbox.type = 'checkbox';
+                checkbox.id = `filter-${agent.id}`;
+                checkbox.checked = true;
+                checkbox.onchange = () => toggleBookFilter(agent.id);
+                
+                activeBookFilters.add(agent.id);
+                
+                const label = document.createElement('label');
+                label.htmlFor = `filter-${agent.id}`;
+                label.innerHTML = `<span class="book-symbol" style="color: ${agent.color}">${getSymbol(agent.metadata.symbol)}</span> ${agent.metadata.title}`;
+                
+                item.appendChild(checkbox);
+                item.appendChild(label);
+                container.appendChild(item);
+            });
+        }
+        
+        function getSymbol(symbolName) {
+            const symbols = {
+                'circle': '●', 'square': '■', 'triangle': '▲', 'diamond': '◆', 'star': '★',
+                'pentagon': '⬟', 'hexagon': '⬢', 'octagon': '⯃', 'heptagon': '⯂',
+                'cross': '✚', 'plus': '➕', 'heart': '♥', 'shield': '🛡', 'spike': '✦', 'wave': '〰'
+            };
+            return symbols[symbolName] || '●';
+        }
+        
+        function toggleBookFilter(bookId) {
+            if (activeBookFilters.has(bookId)) {
+                activeBookFilters.delete(bookId);
+            } else {
+                activeBookFilters.add(bookId);
+            }
+            applyFilters();
+        }
+        
+        function selectAllBooks() {
+            allAgentData.forEach(agent => activeBookFilters.add(agent.id));
+            document.querySelectorAll('.book-filters input[type="checkbox"]').forEach(cb => cb.checked = true);
+            applyFilters();
+        }
+        
+        function deselectAllBooks() {
+            activeBookFilters.clear();
+            document.querySelectorAll('.book-filters input[type="checkbox"]').forEach(cb => cb.checked = false);
+            applyFilters();
+        }
+        
+        function applyFilters() {
+            if (allAgentData.length === 0) return;
+            
+            // Filter based on library and book selections
+            const filtered = allAgentData.filter(agent => {
+                // Check library filter
+                let libraryMatch = true;
+                if (activeLibraryFilter === 'london') {
+                    libraryMatch = !ottawaBooks.includes(agent.id);
+                } else if (activeLibraryFilter === 'ottawa') {
+                    libraryMatch = ottawaBooks.includes(agent.id);
+                }
+                
+                // Check book filter
+                const bookMatch = activeBookFilters.has(agent.id);
+                
+                return libraryMatch && bookMatch;
+            });
+            
+            // Update agents array - this is what gets rendered
+            agents.length = 0; // Clear array
+            filtered.forEach(agent => {
+                agents.push(agent);
+                // Reset animation for filtered agents
+                if (typeof agent.reset === 'function') {
+                    agent.reset();
+                }
+            });
+            
+            // Update filter count display
+            const filterCountEl = document.getElementById('filterCount');
+            if (filterCountEl) {
+                const plural = agents.length === 1 ? 'book' : 'books';
+                filterCountEl.textContent = `(${agents.length} ${plural} shown)`;
+                
+                // Change color if filtered
+                if (agents.length < allAgentData.length) {
+                    filterCountEl.style.color = '#d4291f';
+                    filterCountEl.style.fontWeight = 'bold';
+                } else {
+                    filterCountEl.style.color = '#8b4513';
+                    filterCountEl.style.fontWeight = 'normal';
+                }
+            }
+            
+            console.log(`✓ Filters applied: ${agents.length} of ${allAgentData.length} books visible`);
+            console.log(`  Library filter: ${activeLibraryFilter}`);
+            console.log(`  Books selected: ${activeBookFilters.size}`);
+        }
+        
+        // Touch event support
+        let touchStartX = 0;
+        let touchStartY = 0;
+        let touchStartDist = 0;
+        let touchStartZoom = 1;
+        let touchStartPanX = 0;
+        let touchStartPanY = 0;
+        
+        function getTouchDistance(touches) {
+            const dx = touches[0].clientX - touches[1].clientX;
+            const dy = touches[0].clientY - touches[1].clientY;
+            return Math.sqrt(dx * dx + dy * dy);
+        }
+        
+        function handleTouchStart(event) {
+            if (event.touches.length === 1) {
+                touchStartX = event.touches[0].clientX;
+                touchStartY = event.touches[0].clientY;
+                touchStartPanX = panX;
+                touchStartPanY = panY;
+            } else if (event.touches.length === 2) {
+                touchStartDist = getTouchDistance(event.touches);
+                touchStartZoom = zoomLevel;
+                touchStartPanX = panX;
+                touchStartPanY = panY;
+            }
+        }
+        
+        function handleTouchMove(event) {
+            event.preventDefault();
+            
+            if (event.touches.length === 1) {
+                // Pan
+                const dx = event.touches[0].clientX - touchStartX;
+                const dy = event.touches[0].clientY - touchStartY;
+                panX = touchStartPanX + dx;
+                panY = touchStartPanY + dy;
+            } else if (event.touches.length === 2) {
+                // Pinch zoom
+                const currentDist = getTouchDistance(event.touches);
+                const scale = currentDist / touchStartDist;
+                zoomLevel = Math.max(0.3, Math.min(5, touchStartZoom * scale));
+                
+                // Pan during pinch
+                const centerX = (event.touches[0].clientX + event.touches[1].clientX) / 2;
+                const centerY = (event.touches[0].clientY + event.touches[1].clientY) / 2;
+                const initialCenterX = (touchStartX + event.touches[0].clientX) / 2;
+                const initialCenterY = (touchStartY + event.touches[0].clientY) / 2;
+                panX = touchStartPanX + (centerX - initialCenterX);
+                panY = touchStartPanY + (centerY - initialCenterY);
+            }
+        }
+        
+        function togglePause() {
+            isPaused = !isPaused;
+            document.querySelector('.btn-pause').textContent = isPaused ? '▶ PLAY' : '⏸ PAUSE';
+        }
+        
+        function resetAnimation() {
+            agents.forEach(agent => {
+                if (agent.reset) agent.reset();
+            });
+        }
+        
+        function cycleSpeed() {
+            const speeds = [0.5, 1, 2, 3];
+            const currentIndex = speeds.indexOf(speedMultiplier);
+            speedMultiplier = speeds[(currentIndex + 1) % speeds.length];
+            document.querySelector('.btn-speed').textContent = `⚡ SPEED: ${speedMultiplier}X`;
+        }
+        
+        function zoomIn() {
+            zoomLevel = Math.min(zoomLevel + 0.2, MAX_ZOOM);
+        }
+        
+        function zoomOut() {
+            zoomLevel = Math.max(zoomLevel - 0.2, MIN_ZOOM);
+        }
+        
+        function resetView() {
+            zoomLevel = 0.9;
+            panX = 0;
+            panY = 0;
+        }
+        
+        // Load world map
+        async function loadWorldData() {
+            try {
+                const response = await fetch('https://d2ad6b4ur7yvpq.cloudfront.net/naturalearth-3.3.0/ne_50m_admin_0_countries.geojson');
+                worldData = await response.json();
+                
+                // Load journey data
+                const data = await loadData();
+                if (data) {
+                    const processedAgents = processJourneys(data.journeyData, data.metadata);
+                    
+                    // Store processed agents globally for sketch to access
+                    window.processedAgentsData = processedAgents;
+                    
+                    // Generate legend
+                    generateLegend(processedAgents);
+                    
+                    // Signal that data is ready
+                    return true;
+                }
+                return false;
+            } catch (error) {
+                console.error('Error loading world data:', error);
+                document.getElementById('loading').textContent = 'Error loading world map: ' + error.message;
+                return false;
+            }
+        }
+        
+        function generateLegend(processedAgents) {
+            const legendDiv = document.getElementById('legend');
+            
+            processedAgents.forEach(agent => {
+                const item = document.createElement('div');
+                item.className = 'legend-item';
+                
+                const locations = agent.journeyPath.map(j => j.location).filter((v, i, a) => a.indexOf(v) === i);
+                const firstTime = agent.journeyPath[0]?.time || '';
+                const lastTime = agent.journeyPath[agent.journeyPath.length - 1]?.time || '';
+                
+                // Determine final destination
+                const ottawaBooks = ['champlain_oeuvres', 'homer_odyssey_dacier', 'etat_de_la_france', 
+                                    'marivaux_paysan', 'rousseau_oeuvres', 'pinkerton_geography', 
+                                    'casgrain_legendes', 'villeneuve_comedie', 'royal_republic_colony', 
+                                    'bourgeois_ecume'];
+                const finalDestination = ottawaBooks.includes(agent.id) ? 'Ottawa' : 'London ON';
+                
+                item.innerHTML = `
+                    <div class="legend-header">
+                        <span class="legend-symbol" style="color: ${agent.color}">${symbols[agent.symbol] || '●'}</span>
+                        <span class="legend-title">${agent.metadata.title}</span>
+                    </div>
+                    <div class="legend-details">
+                        <strong>${agent.metadata.full_title || agent.metadata.title}</strong><br>
+                        ${agent.metadata.author ? `Author: ${agent.metadata.author}<br>` : ''}
+                        ${agent.metadata.printer ? `Printer: ${agent.metadata.printer}<br>` : ''}
+                        ${agent.metadata.date ? `Printed: ${agent.metadata.date} in ${agent.metadata.place}` : ''}
+                        <div class="legend-route">
+                            ${locations.join(' → ')} → ${finalDestination}<br>
+                            <em>${firstTime} to ${lastTime}</em>
+                        </div>
+                    </div>
+                `;
+                
+                legendDiv.appendChild(item);
+            });
+        }
+        
+        // p5.js sketch
+        const sketch = (p) => {
+            let canvas;
+            
+            // Manuscript Agent class
+            class ManuscriptAgent {
+                constructor(id, metadata, color, symbol, journeyPath) {
+                    this.id = id;
+                    this.metadata = metadata;
+                    this.color = color;
+                    this.symbol = symbol;
+                    this.journeyPath = journeyPath;
+                    
+                    // Validate journey path
+                    if (!journeyPath || journeyPath.length < 2) {
+                        console.warn(`Invalid journey path for ${id}`);
+                        this.segments = [];
+                        this.position = { x: WIDTH / 2, y: HEIGHT / 2 };
+                        return;
+                    }
+                    
+                    // Create segments between locations with dwell times
+                    this.segments = [];
+                    for (let i = 0; i < journeyPath.length - 1; i++) {
+                        const from = journeyPath[i];
+                        const to = journeyPath[i + 1];
+                        
+                        if (!from.coordinates || !to.coordinates) continue;
+                        
+                        const fromProj = projection([from.coordinates.longitude, from.coordinates.latitude]);
+                        const toProj = projection([to.coordinates.longitude, to.coordinates.latitude]);
+                        
+                        if (!fromProj || !toProj || !isFinite(fromProj[0]) || !isFinite(toProj[0])) {
+                            console.warn(`Invalid projection for ${id}:`, from.location, '→', to.location);
+                            continue;
+                        }
+                        
+                        // Calculate dwell time based on location importance
+                        const dwellTime = this.calculateDwellTime(from);
+                        
+                        this.segments.push({
+                            from: { x: fromProj[0], y: fromProj[1] },
+                            to: { x: toProj[0], y: toProj[1] },
+                            fromLocation: from.location,
+                            toLocation: to.location,
+                            fromTime: from.time,        // Year at 'from' location
+                            toTime: to.time,            // Year at 'to' location
+                            dwellTime: dwellTime,       // Time to stay at 'from' location
+                            fromRole: from.role         // Store role for visual feedback
+                        });
+                    }
+                    
+                    if (this.segments.length === 0) {
+                        console.warn(`No valid segments for ${id}`);
+                        this.position = { x: WIDTH / 2, y: HEIGHT / 2 };
+                        return;
+                    }
+                    
+                    // Animation state
+                    this.currentSegment = 0;
+                    this.progress = 0; // All start at beginning (750 BCE)
+                    this.travelSpeed = 0.012; // Faster travel (was 0.003)
+                    this.dwellProgress = 0;
+                    this.isDwelling = true; // Start by dwelling at first location
+                    this.trail = [];
+                    this.maxTrailLength = 100;
+                    
+                    // Set initial position
+                    if (this.segments[0] && this.segments[0].from) {
+                        this.position = { ...this.segments[0].from };
+                    } else {
+                        this.position = { x: WIDTH / 2, y: HEIGHT / 2 };
+                    }
+                }
+                
+                // Calculate how long to dwell at a location based on its importance
+                calculateDwellTime(location) {
+                    const role = location.role;
+                    const country = location.country || '';
+                    
+                    // FINAL DESTINATIONS get very long dwell times so viewers can see arrival
+                    if (role === 'final_collection_location') {
+                        // Extra long stay at the final home in Ontario (1950/2000 CE)
+                        return 600; // ~10 seconds - viewers can clearly see books arrived!
+                    }
+                    
+                    // Important historical locations get longer dwell times
+                    if (role === 'original_composition_location') return 250; // Original creation
+                    if (role === 'author_origin') return 200; // Author birth
+                    if (role === 'printing_location') return 180; // Printing
+                    if (role === 'publication_location') return 150; // Publication
+                    if (role === 'translation_publication') return 140;
+                    if (role === 'ecclesiastical_center') return 120;
+                    if (role === 'bookbinding_location') return 100;
+                    if (role === 'scholarly_examination') return 90;
+                    if (role === 'editor_origin') return 80;
+                    
+                    // Canadian locations get slightly longer dwell (mid-journey stops)
+                    if (country === 'Canada' && role !== 'final_collection_location') return 100;
+                    
+                    // Default shorter dwell for intermediate locations
+                    return 60;
+                }
+                
+                update(speed) {
+                    if (this.segments.length === 0) return;
+                    
+                    const segment = this.segments[this.currentSegment];
+                    if (!segment || !segment.from || !segment.to) return;
+                    
+                    if (this.isDwelling) {
+                        // Dwelling at location
+                        this.dwellProgress += speed * 0.5; // Slow increment during dwelling
+                        
+                        if (this.dwellProgress >= segment.dwellTime) {
+                            // Done dwelling, start traveling
+                            this.isDwelling = false;
+                            this.dwellProgress = 0;
+                            this.progress = 0;
+                        }
+                    } else {
+                        // Traveling between locations
+                        this.progress += this.travelSpeed * speed; // Fast travel
+                        
+                        if (this.progress >= 1) {
+                            // Arrived at destination
+                            this.progress = 0;
+                            this.currentSegment = (this.currentSegment + 1) % this.segments.length;
+                            this.trail = [];
+                            this.isDwelling = true; // Start dwelling at new location
+                            this.dwellProgress = 0;
+                        }
+                    }
+                    
+                    // Update position based on current state
+                    if (this.isDwelling) {
+                        // Stay at the 'from' position while dwelling
+                        this.position = { ...segment.from };
+                    } else {
+                        // Move along curved path while traveling
+                        const t = this.progress;
+                        const controlOffset = -20;
+                        const dx = segment.to.x - segment.from.x;
+                        const dy = segment.to.y - segment.from.y;
+                        const cx = segment.from.x + dx / 2 + dy * controlOffset / Math.sqrt(dx * dx + dy * dy);
+                        const cy = segment.from.y + dy / 2 - dx * controlOffset / Math.sqrt(dx * dx + dy * dy);
+                        
+                        const x = Math.pow(1 - t, 2) * segment.from.x + 2 * (1 - t) * t * cx + Math.pow(t, 2) * segment.to.x;
+                        const y = Math.pow(1 - t, 2) * segment.from.y + 2 * (1 - t) * t * cy + Math.pow(t, 2) * segment.to.y;
+                        
+                        if (isFinite(x) && isFinite(y)) {
+                            this.position = { x, y };
+                            this.trail.push({ x, y });
+                            if (this.trail.length > this.maxTrailLength) {
+                                this.trail.shift();
+                            }
+                        }
+                    }
+                }
+                
+                display(p) {
+                    if (!this.position || !isFinite(this.position.x) || !isFinite(this.position.y)) return;
+                    
+                    const segment = this.segments[this.currentSegment];
+                    if (!segment) return;
+                    
+                    // Draw path
+                    this.drawPathSegment(p, segment);
+                    
+                    // Draw trail
+                    this.drawTrail(p);
+                    
+                    // Draw agent
+                    this.drawAgent(p);
+                    
+                    // Draw label (during travel or when dwelling at important locations)
+                    if (!this.isDwelling && this.progress > 0.15 && this.progress < 0.85) {
+                        this.drawLabel(p); // Show label during travel
+                    } else if (this.isDwelling) {
+                        const segment = this.segments[this.currentSegment];
+                        // Always show label at final destinations (Ottawa/London ON)
+                        // Also show at other important locations
+                        if (segment && segment.dwellTime > 80) { // Show label at important locations
+                            this.drawLabel(p);
+                        }
+                    }
+                }
+                
+                drawPathSegment(p, segment) {
+                    if (!segment || !segment.from || !segment.to) return;
+                    if (!isFinite(segment.from.x) || !isFinite(segment.to.x)) return;
+                    
+                    p.push();
+                    p.stroke(this.color);
+                    p.strokeWeight(3 / zoomLevel);
+                    p.noFill();
+                    
+                    // Draw dashed path with gradient
+                    const steps = 100;
+                    for (let i = 0; i < steps; i++) {
+                        if (i % 10 >= 7) continue; // Dashed effect
+                        
+                        const t1 = i / steps;
+                        const t2 = (i + 1) / steps;
+                        
+                        const controlOffset = -20;
+                        const dx = segment.to.x - segment.from.x;
+                        const dy = segment.to.y - segment.from.y;
+                        const len = Math.sqrt(dx * dx + dy * dy);
+                        if (len === 0) continue;
+                        
+                        const cx = segment.from.x + dx / 2 + dy * controlOffset / len;
+                        const cy = segment.from.y + dy / 2 - dx * controlOffset / len;
+                        
+                        const x1 = Math.pow(1 - t1, 2) * segment.from.x + 2 * (1 - t1) * t1 * cx + Math.pow(t1, 2) * segment.to.x;
+                        const y1 = Math.pow(1 - t1, 2) * segment.from.y + 2 * (1 - t1) * t1 * cy + Math.pow(t1, 2) * segment.to.y;
+                        const x2 = Math.pow(1 - t2, 2) * segment.from.x + 2 * (1 - t2) * t2 * cx + Math.pow(t2, 2) * segment.to.x;
+                        const y2 = Math.pow(1 - t2, 2) * segment.from.y + 2 * (1 - t2) * t2 * cy + Math.pow(t2, 2) * segment.to.y;
+                        
+                        if (isFinite(x1) && isFinite(y1) && isFinite(x2) && isFinite(y2)) {
+                            const opacity = p.map(t1, 0, 1, 0.5, 1);
+                            const col = p.color(this.color);
+                            col.setAlpha(opacity * 180);
+                            p.stroke(col);
+                            p.line(x1, y1, x2, y2);
+                        }
+                    }
+                    
+                    p.pop();
+                }
+                
+                drawTrail(p) {
+                    if (this.trail.length < 2) return;
+                    
+                    p.push();
+                    p.noFill();
+                    
+                    for (let i = 1; i < this.trail.length; i++) {
+                        const point = this.trail[i];
+                        const prevPoint = this.trail[i - 1];
+                        
+                        if (!point || !prevPoint || !isFinite(point.x) || !isFinite(prevPoint.x)) continue;
+                        
+                        const alpha = p.map(i, 0, this.trail.length, 0, 200);
+                        const col = p.color(this.color);
+                        col.setAlpha(alpha);
+                        p.stroke(col);
+                        p.strokeWeight(4 / zoomLevel);
+                        p.line(prevPoint.x, prevPoint.y, point.x, point.y);
+                    }
+                    
+                    p.pop();
+                }
+                
+                drawAgent(p) {
+                    if (!this.position || !isFinite(this.position.x)) return;
+                    
+                    p.push();
+                    
+                    // Enhanced glow when dwelling at important locations
+                    const glowCol = p.color(this.color);
+                    let glowSize = 35 / zoomLevel;
+                    let glowAlpha = 80;
+                    
+                    if (this.isDwelling) {
+                        // Pulsing effect during dwell time
+                        const pulse = Math.sin(p.frameCount * 0.05) * 0.3 + 0.7; // Pulse between 0.4 and 1.0
+                        glowSize = glowSize * (1 + pulse * 0.5); // Expand glow size
+                        glowAlpha = 80 + pulse * 60; // Brighten glow
+                        
+                        const segment = this.segments[this.currentSegment];
+                        
+                        // EXTRA SPECIAL EFFECT for final destinations (Ottawa/London ON)
+                        if (segment && segment.dwellTime > 500) { // Final destination!
+                            // Triple-ring effect for maximum visibility
+                            const finalGlow1 = p.color(this.color);
+                            const finalGlow2 = p.color(this.color);
+                            const finalGlow3 = p.color(this.color);
+                            
+                            finalGlow1.setAlpha(15 * pulse);
+                            finalGlow2.setAlpha(25 * pulse);
+                            finalGlow3.setAlpha(35 * pulse);
+                            
+                            p.noStroke();
+                            
+                            // Outermost ring
+                            p.fill(finalGlow1);
+                            p.circle(this.position.x, this.position.y, glowSize * 3.0);
+                            
+                            // Middle ring
+                            p.fill(finalGlow2);
+                            p.circle(this.position.x, this.position.y, glowSize * 2.3);
+                            
+                            // Inner ring
+                            p.fill(finalGlow3);
+                            p.circle(this.position.x, this.position.y, glowSize * 1.6);
+                            
+                        } else if (segment && segment.dwellTime > 150) { // Important location
+                            // Regular extra outer glow for important locations
+                            const outerGlow = p.color(this.color);
+                            outerGlow.setAlpha(30 * pulse);
+                            p.fill(outerGlow);
+                            p.noStroke();
+                            p.circle(this.position.x, this.position.y, glowSize * 1.8);
+                        }
+                    }
+                    
+                    glowCol.setAlpha(glowAlpha);
+                    p.fill(glowCol);
+                    p.noStroke();
+                    p.circle(this.position.x, this.position.y, glowSize);
+                    
+                    // Agent circle
+                    p.fill(this.color);
+                    p.stroke(255);
+                    p.strokeWeight(3 / zoomLevel);
+                    const circleSize = this.isDwelling ? 24 / zoomLevel : 22 / zoomLevel; // Slightly larger when dwelling
+                    p.circle(this.position.x, this.position.y, circleSize);
+                    
+                    // Symbol
+                    p.fill(255);
+                    p.noStroke();
+                    p.textAlign(p.CENTER, p.CENTER);
+                    p.textSize(16 / zoomLevel);
+                    p.text(symbols[this.symbol] || '●', this.position.x, this.position.y);
+                    
+                    p.pop();
+                }
+                
+                drawLabel(p) {
+                    if (!this.position || !isFinite(this.position.x)) return;
+                    
+                    p.push();
+                    
+                    const segment = this.segments[this.currentSegment];
+                    if (!segment) {
+                        p.pop();
+                        return;
+                    }
+                    
+                    // Get location and year information
+                    const locationName = segment.fromLocation;
+                    const year = segment.fromTime || '';
+                    
+                    // Create two-line label: Title + (Location - Year)
+                    const titleText = this.metadata.title;
+                    const locationText = `${locationName} - ${year}`;
+                    
+                    p.textSize(11 / zoomLevel);
+                    const titleWidth = p.textWidth(titleText);
+                    p.textSize(9 / zoomLevel);  // Slightly smaller for location/year
+                    const locationWidth = p.textWidth(locationText);
+                    
+                    const maxWidth = Math.max(titleWidth, locationWidth);
+                    
+                    if (!isFinite(maxWidth)) {
+                        p.pop();
+                        return;
+                    }
+                    
+                    const padding = 6 / zoomLevel;
+                    const boxW = maxWidth + padding * 2;
+                    const lineHeight = 14 / zoomLevel;
+                    const boxH = lineHeight * 2 + padding; // Two lines + padding
+                    
+                    // Try different label positions to avoid overlaps
+                    const offsets = [
+                        { x: 0, y: -40 / zoomLevel },   // Above (default)
+                        { x: 0, y: -60 / zoomLevel },   // Higher above
+                        { x: 0, y: -25 / zoomLevel },   // Closer above
+                        { x: 35 / zoomLevel, y: -40 / zoomLevel },  // Right
+                        { x: -35 / zoomLevel, y: -40 / zoomLevel }, // Left
+                        { x: 0, y: 40 / zoomLevel }     // Below (last resort)
+                    ];
+                    
+                    let labelX, labelY;
+                    let foundPosition = false;
+                    
+                    // Initialize global label positions array if not exists
+                    if (!p.labelPositions) p.labelPositions = [];
+                    
+                    for (const offset of offsets) {
+                        labelX = this.position.x + offset.x;
+                        labelY = this.position.y + offset.y;
+                        
+                        // Check if this position overlaps with existing labels
+                        const proposedRect = {
+                            x1: labelX - boxW / 2,
+                            y1: labelY - boxH / 2,
+                            x2: labelX + boxW / 2,
+                            y2: labelY + boxH / 2
+                        };
+                        
+                        let overlaps = false;
+                        for (const existing of p.labelPositions) {
+                            if (!(proposedRect.x2 < existing.x1 || 
+                                  proposedRect.x1 > existing.x2 || 
+                                  proposedRect.y2 < existing.y1 || 
+                                  proposedRect.y1 > existing.y2)) {
+                                overlaps = true;
+                                break;
+                            }
+                        }
+                        
+                        if (!overlaps) {
+                            foundPosition = true;
+                            p.labelPositions.push(proposedRect);
+                            break;
+                        }
+                    }
+                    
+                    // Only draw if we found a non-overlapping position
+                    if (foundPosition) {
+                        // Background with slight transparency
+                        p.fill(0, 0, 0, 200);
+                        p.stroke(this.color);
+                        p.strokeWeight(1.5 / zoomLevel);
+                        p.rect(labelX - boxW / 2, labelY - boxH / 2, boxW, boxH, 4 / zoomLevel);
+                        
+                        // Title text (top line)
+                        p.fill(255);
+                        p.noStroke();
+                        p.textAlign(p.CENTER, p.CENTER);
+                        p.textSize(11 / zoomLevel);
+                        p.text(titleText, labelX, labelY - lineHeight / 2);
+                        
+                        // Location and year text (bottom line, in book's color)
+                        p.fill(this.color);
+                        p.textSize(9 / zoomLevel);
+                        p.text(locationText, labelX, labelY + lineHeight / 2);
+                    }
+                    
+                    p.pop();
+                }
+                
+                reset() {
+                    this.currentSegment = 0;
+                    this.progress = Math.random() * 0.2;
+                    this.trail = [];
+                    if (this.segments[0] && this.segments[0].from) {
+                        this.position = { ...this.segments[0].from };
+                    }
+                }
+            }
+            
+            p.setup = () => {
+                canvas = p.createCanvas(WIDTH, HEIGHT);
+                canvas.parent('canvas-container');
+                
+                document.getElementById('loading').style.display = 'none';
+                
+                // Touch events for mobile - set up after canvas is created
+                const canvasElement = canvas.elt;
+                canvasElement.addEventListener('touchstart', handleTouchStart, { passive: false });
+                canvasElement.addEventListener('touchmove', handleTouchMove, { passive: false });
+                canvasElement.addEventListener('touchend', () => {
+                    touchStartX = 0;
+                    touchStartY = 0;
+                    touchStartDist = 0;
+                }, { passive: false });
+                
+                // Use the data that was already loaded
+                if (window.processedAgentsData) {
+                    allAgentData = window.processedAgentsData.map(agent => 
+                        new ManuscriptAgent(
+                            agent.id,
+                            agent.metadata,
+                            agent.color,
+                            agent.symbol,
+                            agent.journeyPath
+                        )
+                    );
+                    
+                    // Initialize all books as active
+                    allAgentData.forEach(agent => activeBookFilters.add(agent.id));
+                    
+                    // Set agents to all by default
+                    agents = [...allAgentData];
+                    
+                    // Populate filter UI
+                    populateBookFilters();
+                }
+            };
+            
+            // Handle window resize
+            p.windowResized = () => {
+                const dims = getCanvasDimensions();
+                WIDTH = dims.width;
+                HEIGHT = dims.height;
+                p.resizeCanvas(WIDTH, HEIGHT);
+            };
+            
+            // Mouse events for pan
+            p.mousePressed = () => {
+                if (p.mouseX >= 0 && p.mouseX <= WIDTH && p.mouseY >= 0 && p.mouseY <= HEIGHT) {
+                    isDragging = true;
+                    lastMouseX = p.mouseX;
+                    lastMouseY = p.mouseY;
+                    canvas.style('cursor', 'grabbing');
+                    return false;
+                }
+            };
+            
+            p.mouseReleased = () => {
+                isDragging = false;
+                canvas.style('cursor', 'grab');
+            };
+            
+            p.mouseDragged = () => {
+                if (isDragging) {
+                    panX += p.mouseX - lastMouseX;
+                    panY += p.mouseY - lastMouseY;
+                    lastMouseX = p.mouseX;
+                    lastMouseY = p.mouseY;
+                    return false;
+                }
+            };
+            
+            // Mouse wheel for zoom
+            p.mouseWheel = (event) => {
+                if (p.mouseX >= 0 && p.mouseX <= WIDTH && p.mouseY >= 0 && p.mouseY <= HEIGHT) {
+                    const timelineHeight = 250; // Must match drawTimelineOverlay
+                    const timelineY = HEIGHT - timelineHeight;
+                    
+                    // Check if mouse is over timeline
+                    if (p.mouseY >= timelineY) {
+                        // Scroll timeline
+                        const scrollSpeed = 20;
+                        if (typeof p.timelineScrollOffset === 'undefined') {
+                            p.timelineScrollOffset = 0;
+                        }
+                        p.timelineScrollOffset -= event.delta * scrollSpeed;
+                        return false; // Prevent default scrolling
+                    }
+                    
+                    // Otherwise zoom the map
+                    const zoomFactor = 0.05;
+                    const delta = -event.delta;
+                    
+                    const oldZoom = zoomLevel;
+                    zoomLevel = p.constrain(zoomLevel + delta * zoomFactor, MIN_ZOOM, MAX_ZOOM);
+                    
+                    // Zoom toward mouse position
+                    const zoomChange = zoomLevel / oldZoom;
+                    panX = p.mouseX - (p.mouseX - panX) * zoomChange;
+                    panY = p.mouseY - (p.mouseY - panY) * zoomChange;
+                    
+                    return false;
+                }
+            };
+            
+            // Keyboard controls
+            p.keyPressed = () => {
+                // Zoom controls
+                if (p.key === '+' || p.key === '=') {
+                    zoomLevel = Math.min(zoomLevel + 0.2, MAX_ZOOM);
+                    return false;
+                }
+                if (p.key === '-' || p.key === '_') {
+                    zoomLevel = Math.max(zoomLevel - 0.2, MIN_ZOOM);
+                    return false;
+                }
+                // Reset view
+                if (p.key === '0') {
+                    zoomLevel = 0.9;
+                    panX = 0;
+                    panY = 0;
+                    return false;
+                }
+                // Pan controls
+                const panSpeed = 30;
+                if (p.keyCode === p.LEFT_ARROW) {
+                    panX += panSpeed;
+                    return false;
+                }
+                if (p.keyCode === p.RIGHT_ARROW) {
+                    panX -= panSpeed;
+                    return false;
+                }
+                if (p.keyCode === p.UP_ARROW) {
+                    panY += panSpeed;
+                    return false;
+                }
+                if (p.keyCode === p.DOWN_ARROW) {
+                    panY -= panSpeed;
+                    return false;
+                }
+            };
+            
+            p.mouseMoved = () => {
+                // Change cursor when hovering over timeline
+                const timelineY = HEIGHT - 200;
+                if (p.mouseY >= timelineY) {
+                    // Check if hovering over any timeline element
+                    if (hoveredTimelineDot) {
+                        canvas.style('cursor', 'help');
+                    } else {
+                        canvas.style('cursor', 'default');
+                    }
+                } else {
+                    canvas.style('cursor', 'grab');
+                }
+            };
+            
+            // Double-click to reset view
+            p.doubleClicked = () => {
+                if (p.mouseX >= 0 && p.mouseX <= WIDTH && p.mouseY >= 0 && p.mouseY <= HEIGHT) {
+                    zoomLevel = 0.9;
+                    panX = 0;
+                    panY = 0;
+                    return false;
+                }
+            };
+            
+            p.draw = () => {
+                if (!worldData) return;
+                
+                // Ocean background - deeper blue
+                p.background(75, 115, 165);
+                
+                // Reset label positions for collision detection
+                p.labelPositions = [];
+                
+                // Apply zoom and pan transformations
+                p.push();
+                p.translate(WIDTH / 2 + panX, HEIGHT / 2 + panY);
+                p.scale(zoomLevel);
+                p.translate(-WIDTH / 2, -HEIGHT / 2);
+                
+                // Draw world map
+                drawWorld(p);
+                
+                // Draw highway network (under book paths)
+                drawHighwayNetwork(p);
+                
+                // Draw Ontario destinations
+                drawOntarioDestinations(p);
+                
+                // Update and display agents
+                agents.forEach(agent => {
+                    try {
+                        if (agent && typeof agent.update === 'function' && !isPaused) {
+                            agent.update(speedMultiplier);
+                        }
+                        if (agent && typeof agent.display === 'function') {
+                            agent.display(p);
+                        }
+                    } catch (error) {
+                        console.error('Error updating/displaying agent:', agent.id, error);
+                    }
+                });
+                
+                // Draw journey nodes
+                agents.forEach(agent => {
+                    if (!agent.segments || agent.segments.length === 0) return;
+                    
+                    agent.segments.forEach((segment, idx) => {
+                        if (!segment || !segment.from || !isFinite(segment.from.x) || !isFinite(segment.from.y)) {
+                            return;
+                        }
+                        
+                        // Start point
+                        p.push();
+                        p.fill(agent.color);
+                        p.stroke(255);
+                        p.strokeWeight(3 / zoomLevel);
+                        p.circle(segment.from.x, segment.from.y, 10 / zoomLevel);
+                        
+                        // Inner dot
+                        p.fill(255);
+                        p.noStroke();
+                        p.circle(segment.from.x, segment.from.y, 4 / zoomLevel);
+                        p.pop();
+                    });
+                    
+                    // Final destination (London ON) - highlight differently
+                    if (agent.segments.length > 0) {
+                        const lastSegment = agent.segments[agent.segments.length - 1];
+                        if (lastSegment && lastSegment.to && isFinite(lastSegment.to.x) && isFinite(lastSegment.to.y)) {
+                            p.push();
+                            p.fill(agent.color);
+                            p.stroke(255, 215, 0);
+                            p.strokeWeight(3 / zoomLevel);
+                            p.circle(lastSegment.to.x, lastSegment.to.y, 12 / zoomLevel);
+                            
+                            // Inner dot
+                            p.fill(255, 215, 0);
+                            p.noStroke();
+                            p.circle(lastSegment.to.x, lastSegment.to.y, 5 / zoomLevel);
+                            p.pop();
+                        }
+                    }
+                });
+                
+                p.pop();
+                
+                // Draw current year indicator (not affected by zoom/pan)
+                drawCurrentYear(p);
+                
+                // Draw timeline overlay at bottom (not affected by zoom/pan)
+                drawTimelineOverlay(p);
+                
+                // Draw zoom level indicator (not affected by zoom/pan)
+                p.push();
+                p.fill(0, 0, 0, 180);
+                p.noStroke();
+                p.rect(10, 10, 120, 30, 5);
+                p.fill(255, 215, 0);
+                p.textAlign(p.LEFT, p.CENTER);
+                p.textSize(14);
+                p.textStyle(p.BOLD);
+                p.text(`Zoom: ${zoomLevel.toFixed(1)}x`, 20, 25);
+                p.pop();
+            };
+            
+            function drawWorld(p) {
+                try {
+                    p.push();
+                    p.fill(180, 200, 150); // Lighter, more visible land color
+                    p.stroke(100, 120, 80); // Darker borders
+                    p.strokeWeight(0.8 / zoomLevel);
+                    
+                    if (!worldData || !worldData.features) {
+                        p.pop();
+                        return;
+                    }
+                    
+                    worldData.features.forEach(feature => {
+                        if (!feature || !feature.geometry) return;
+                        
+                        const geom = feature.geometry;
+                        
+                        if (geom.type === 'Polygon' && geom.coordinates) {
+                            geom.coordinates.forEach(ring => {
+                                if (!ring || !Array.isArray(ring)) return;
+                                p.beginShape();
+                                ring.forEach(coord => {
+                                    if (!coord || coord.length < 2) return;
+                                    const projected = projection(coord);
+                                    if (projected && isFinite(projected[0]) && isFinite(projected[1])) {
+                                        p.vertex(projected[0], projected[1]);
+                                    }
+                                });
+                                p.endShape(p.CLOSE);
+                            });
+                        } else if (geom.type === 'MultiPolygon' && geom.coordinates) {
+                            geom.coordinates.forEach(polygon => {
+                                if (!polygon || !Array.isArray(polygon)) return;
+                                polygon.forEach(ring => {
+                                    if (!ring || !Array.isArray(ring)) return;
+                                    p.beginShape();
+                                    ring.forEach(coord => {
+                                        if (!coord || coord.length < 2) return;
+                                        const projected = projection(coord);
+                                        if (projected && isFinite(projected[0]) && isFinite(projected[1])) {
+                                            p.vertex(projected[0], projected[1]);
+                                        }
+                                    });
+                                    p.endShape(p.CLOSE);
+                                });
+                            });
+                        }
+                    });
+                    p.pop();
+                } catch (error) {
+                    console.error('Error drawing world map:', error);
+                    p.pop();
+                }
+            }
+            
+            function drawHighwayNetwork(p) {
+                try {
+                    // Define major hubs and routes based on historical book movements
+                    const highways = {
+                        // European tributary sources
+                        sources: [
+                            { name: 'Ancient Greece', coords: [23.8103, 38.2749] },
+                            { name: 'Rome', coords: [12.4964, 41.9028] },
+                            { name: 'Parma', coords: [10.3279, 44.8015] },
+                            { name: 'Subiaco', coords: [13.0928, 41.9253] },
+                            { name: 'Valladolid', coords: [-4.7245, 41.6528] },
+                            { name: 'Erp', coords: [5.6061, 51.5997] },
+                            { name: 'Mainz', coords: [8.2473, 49.9929] },
+                            { name: 'Strasbourg', coords: [7.7521, 48.5734] },
+                            { name: 'Brouage', coords: [-1.0711, 45.8547] },
+                            { name: 'Geneva', coords: [6.1432, 46.2044] }
+                        ],
+                        // Major European hubs where routes converge
+                        europeanHubs: [
+                            { name: 'Paris', coords: [2.3522, 48.8566], importance: 4 },
+                            { name: 'Basel', coords: [7.5886, 47.5596], importance: 2 },
+                            { name: 'London', coords: [-0.1278, 51.5074], importance: 2 },
+                            { name: 'Leuven', coords: [4.7005, 50.8798], importance: 1 }
+                        ],
+                        // Transatlantic gateway
+                        atlanticGateway: { name: 'Mid-Atlantic', coords: [-35, 45] },
+                        // Canadian entry point
+                        canadianEntry: { name: 'St. Lawrence', coords: [-68, 48] },
+                        // Canadian distribution hubs
+                        canadianHubs: [
+                            { name: 'Québec City', coords: [-71.208, 46.8139], importance: 3 },
+                            { name: 'Montréal', coords: [-73.5673, 45.5017], importance: 2 }
+                        ],
+                        // Final destinations
+                        destinations: [
+                            { name: 'Ottawa', coords: [-75.6972, 45.4215], importance: 9 },
+                            { name: 'London ON', coords: [-81.2453, 42.9849], importance: 5 }
+                        ]
+                    };
+                    
+                    p.push();
+                    
+                    // Style for highway network
+                    const highwayColor = p.color(139, 99, 69); // Brown color
+                    
+                    // 1. Draw European tributaries (sources → hubs)
+                    highways.sources.forEach(source => {
+                        const sourcePt = projection(source.coords);
+                        if (!sourcePt || !isFinite(sourcePt[0])) return;
+                        
+                        // Find nearest hub
+                        let nearestHub = null;
+                        let minDist = Infinity;
+                        highways.europeanHubs.forEach(hub => {
+                            const dist = Math.sqrt(
+                                Math.pow(hub.coords[0] - source.coords[0], 2) +
+                                Math.pow(hub.coords[1] - source.coords[1], 2)
+                            );
+                            if (dist < minDist) {
+                                minDist = dist;
+                                nearestHub = hub;
+                            }
+                        });
+                        
+                        if (nearestHub) {
+                            const hubPt = projection(nearestHub.coords);
+                            if (hubPt && isFinite(hubPt[0])) {
+                                drawFlowLine(p, sourcePt, hubPt, 1, highwayColor, 30);
+                            }
+                        }
+                    });
+                    
+                    // 2. Draw European hub connections (hub ↔ hub)
+                    for (let i = 0; i < highways.europeanHubs.length; i++) {
+                        for (let j = i + 1; j < highways.europeanHubs.length; j++) {
+                            const hub1 = projection(highways.europeanHubs[i].coords);
+                            const hub2 = projection(highways.europeanHubs[j].coords);
+                            if (hub1 && hub2 && isFinite(hub1[0]) && isFinite(hub2[0])) {
+                                drawFlowLine(p, hub1, hub2, 2.5, highwayColor, 50);
+                            }
+                        }
+                    }
+                    
+                    // 3. Draw main highways from major hubs to Atlantic gateway (CONVERGENCE)
+                    const parisHub = projection(highways.europeanHubs[0].coords); // Paris
+                    const londonHub = projection(highways.europeanHubs[2].coords); // London
+                    const atlanticPt = projection(highways.atlanticGateway.coords);
+                    
+                    // Paris → Atlantic (thicker to show importance)
+                    if (parisHub && atlanticPt && isFinite(parisHub[0]) && isFinite(atlanticPt[0])) {
+                        drawFlowLine(p, parisHub, atlanticPt, 10, p.color(139, 99, 69, 100), 100);
+                        drawFlowLine(p, parisHub, atlanticPt, 6, p.color(101, 67, 33, 150), 150);
+                    }
+                    // London → Atlantic (thicker to show importance)
+                    if (londonHub && atlanticPt && isFinite(londonHub[0]) && isFinite(atlanticPt[0])) {
+                        drawFlowLine(p, londonHub, atlanticPt, 10, p.color(139, 99, 69, 100), 100);
+                        drawFlowLine(p, londonHub, atlanticPt, 6, p.color(101, 67, 33, 150), 150);
+                    }
+                    
+                    // 4. Draw PROMINENT transatlantic trunk route (MAIN HIGHWAY)
+                    const canadianEntryPt = projection(highways.canadianEntry.coords);
+                    if (atlanticPt && canadianEntryPt && isFinite(atlanticPt[0]) && isFinite(canadianEntryPt[0])) {
+                        // Draw as multi-lane highway with glow effect
+                        
+                        // Outer glow (widest, most subtle)
+                        const glowColor = p.color(139, 99, 69);
+                        glowColor.setAlpha(40);
+                        drawFlowLine(p, atlanticPt, canadianEntryPt, 20, glowColor, 40);
+                        
+                        // Middle layer (prominent brown)
+                        const mainColor = p.color(139, 99, 69);
+                        mainColor.setAlpha(180);
+                        drawFlowLine(p, atlanticPt, canadianEntryPt, 14, mainColor, 180);
+                        
+                        // Inner core (darkest, most opaque)
+                        const coreColor = p.color(101, 67, 33);
+                        coreColor.setAlpha(220);
+                        drawFlowLine(p, atlanticPt, canadianEntryPt, 8, coreColor, 220);
+                        
+                        // Add lane markers (dashed lines on edges)
+                        drawDashedHighway(p, atlanticPt, canadianEntryPt, 12, p.color(218, 165, 32, 150));
+                    }
+                    
+                    // 5. Draw Canadian distribution (entry → hubs) - BRANCHING
+                    highways.canadianHubs.forEach(hub => {
+                        const hubPt = projection(hub.coords);
+                        if (canadianEntryPt && hubPt && isFinite(canadianEntryPt[0]) && isFinite(hubPt[0])) {
+                            // Double layer for prominence
+                            drawFlowLine(p, canadianEntryPt, hubPt, 8, p.color(139, 99, 69, 90), 90);
+                            drawFlowLine(p, canadianEntryPt, hubPt, 5, p.color(101, 67, 33, 140), 140);
+                        }
+                    });
+                    
+                    // 6. Draw final branches to destinations
+                    highways.destinations.forEach(dest => {
+                        const destPt = projection(dest.coords);
+                        if (!destPt || !isFinite(destPt[0])) return;
+                        
+                        highways.canadianHubs.forEach(hub => {
+                            const hubPt = projection(hub.coords);
+                            if (hubPt && isFinite(hubPt[0])) {
+                                const baseWidth = 2 + dest.importance * 0.3;
+                                drawFlowLine(p, hubPt, destPt, baseWidth + 2, p.color(139, 99, 69, 70), 70);
+                                drawFlowLine(p, hubPt, destPt, baseWidth, highwayColor, 90);
+                            }
+                        });
+                    });
+                    
+                    p.pop();
+                } catch (error) {
+                    console.error('Error drawing highway network:', error);
+                }
+            }
+            
+            // Helper function to draw flowing highway lines
+            function drawFlowLine(p, from, to, baseWidth, color, alpha) {
+                if (!from || !to || !isFinite(from[0]) || !isFinite(to[0])) return;
+                
+                const col = p.color(color);
+                col.setAlpha(alpha);
+                
+                p.push();
+                p.noFill();
+                
+                // Calculate control point for curved line
+                const dx = to[0] - from[0];
+                const dy = to[1] - from[1];
+                const dist = Math.sqrt(dx * dx + dy * dy);
+                const curvature = Math.min(dist * 0.15, 50);
+                
+                // Control point perpendicular to line
+                const cx = from[0] + dx / 2 + dy * curvature / dist;
+                const cy = from[1] + dy / 2 - dx * curvature / dist;
+                
+                // Draw graduated width line (thicker in middle)
+                const segments = 30;
+                for (let i = 0; i < segments; i++) {
+                    const t1 = i / segments;
+                    const t2 = (i + 1) / segments;
+                    
+                    // Width variation (thicker in middle)
+                    const widthFactor = 1 - Math.abs(t1 - 0.5) * 0.5;
+                    const width = (baseWidth * widthFactor) / zoomLevel;
+                    
+                    // Bezier curve points
+                    const x1 = Math.pow(1-t1, 2) * from[0] + 2*(1-t1)*t1 * cx + Math.pow(t1, 2) * to[0];
+                    const y1 = Math.pow(1-t1, 2) * from[1] + 2*(1-t1)*t1 * cy + Math.pow(t1, 2) * to[1];
+                    const x2 = Math.pow(1-t2, 2) * from[0] + 2*(1-t2)*t2 * cx + Math.pow(t2, 2) * to[0];
+                    const y2 = Math.pow(1-t2, 2) * from[1] + 2*(1-t2)*t2 * cy + Math.pow(t2, 2) * to[1];
+                    
+                    if (isFinite(x1) && isFinite(y1) && isFinite(x2) && isFinite(y2)) {
+                        p.stroke(col);
+                        p.strokeWeight(width);
+                        p.line(x1, y1, x2, y2);
+                    }
+                }
+                
+                p.pop();
+            }
+            
+            // Helper function to draw dashed highway markers (shows lanes)
+            function drawDashedHighway(p, from, to, width, color) {
+                if (!from || !to || !isFinite(from[0]) || !isFinite(to[0])) return;
+                
+                p.push();
+                p.noFill();
+                
+                // Calculate control point for curved line (same as drawFlowLine)
+                const dx = to[0] - from[0];
+                const dy = to[1] - from[1];
+                const dist = Math.sqrt(dx * dx + dy * dy);
+                const curvature = Math.min(dist * 0.15, 50);
+                const cx = from[0] + dx / 2 + dy * curvature / dist;
+                const cy = from[1] + dy / 2 - dx * curvature / dist;
+                
+                // Draw dashed lines on both edges
+                const segments = 60; // More segments for smoother dashes
+                for (let i = 0; i < segments; i++) {
+                    // Only draw every other segment for dashed effect
+                    if (i % 4 >= 2) continue; // Creates dashes
+                    
+                    const t1 = i / segments;
+                    const t2 = (i + 1) / segments;
+                    
+                    // Bezier curve points
+                    const x1 = Math.pow(1-t1, 2) * from[0] + 2*(1-t1)*t1 * cx + Math.pow(t1, 2) * to[0];
+                    const y1 = Math.pow(1-t1, 2) * from[1] + 2*(1-t1)*t1 * cy + Math.pow(t1, 2) * to[1];
+                    const x2 = Math.pow(1-t2, 2) * from[0] + 2*(1-t2)*t2 * cx + Math.pow(t2, 2) * to[0];
+                    const y2 = Math.pow(1-t2, 2) * from[1] + 2*(1-t2)*t2 * cy + Math.pow(t2, 2) * to[1];
+                    
+                    if (isFinite(x1) && isFinite(y1) && isFinite(x2) && isFinite(y2)) {
+                        p.stroke(color);
+                        p.strokeWeight((width / 2) / zoomLevel);
+                        p.line(x1, y1, x2, y2);
+                    }
+                }
+                
+                p.pop();
+            }
+            
+            function drawCurrentYear(p) {
+                try {
+                    // Calculate current year based on agent progress through complete journey
+                    let totalYear = 0;
+                    let validAgents = 0;
+                    
+                    agents.forEach(agent => {
+                        if (!agent.segments || agent.segments.length === 0) return;
+                        
+                        const currentSegment = agent.segments[agent.currentSegment];
+                        if (!currentSegment || !currentSegment.fromTime) return;
+                        
+                        // Parse years from the time strings
+                        const parseYear = (timeStr) => {
+                            if (!timeStr) return 0;
+                            const yearMatch = timeStr.match(/-?\d+/);
+                            let year = yearMatch ? parseInt(yearMatch[0]) : 0;
+                            if (timeStr.includes('BCE')) {
+                                year = -Math.abs(year);
+                            }
+                            return year;
+                        };
+                        
+                        const fromYear = parseYear(currentSegment.fromTime);
+                        const toYear = parseYear(currentSegment.toTime);
+                        
+                        if (fromYear === 0 || toYear === 0) return;
+                        
+                        // Calculate year based on dwelling or traveling state
+                        let currentYear;
+                        if (agent.isDwelling) {
+                            // While dwelling, show the year at the current location
+                            currentYear = fromYear;
+                        } else {
+                            // While traveling, interpolate between from and to years
+                            const yearSpan = toYear - fromYear;
+                            currentYear = fromYear + (yearSpan * agent.progress);
+                        }
+                        
+                        totalYear += currentYear;
+                        validAgents++;
+                    });
+                    
+                    if (validAgents === 0) return;
+                    
+                    const avgYear = Math.round(totalYear / validAgents);
+                    
+                    // Format year display
+                    let yearText;
+                    if (avgYear < 0) {
+                        yearText = `${Math.abs(avgYear)} BCE`;
+                    } else if (avgYear < 1000) {
+                        yearText = `${avgYear} CE`;
+                    } else {
+                        yearText = `${avgYear} CE`;
+                    }
+                    
+                    // Display year in top-right corner (fixed position, not affected by zoom)
+                    p.push();
+                    
+                    // Position in top-right corner
+                    const boxX = WIDTH - 180;
+                    const boxY = 30;
+                    const boxWidth = 160;
+                    const boxHeight = 60;
+                    
+                    // Semi-transparent background
+                    p.fill(139, 69, 19, 230);
+                    p.stroke(218, 165, 32);
+                    p.strokeWeight(3);
+                    p.rect(boxX, boxY, boxWidth, boxHeight, 8);
+                    
+                    // "YEAR" label
+                    p.fill(218, 165, 32);
+                    p.noStroke();
+                    p.textAlign(p.CENTER, p.TOP);
+                    p.textSize(11);
+                    p.textStyle(p.BOLD);
+                    p.text("CURRENT YEAR", boxX + boxWidth / 2, boxY + 8);
+                    
+                    // Year value
+                    p.fill(255, 255, 255);
+                    p.textSize(24);
+                    p.textStyle(p.BOLD);
+                    p.text(yearText, boxX + boxWidth / 2, boxY + 28);
+                    
+                    p.pop();
+                } catch (error) {
+                    console.error('Error drawing current year:', error);
+                }
+            }
+            
+            function drawOntarioDestinations(p) {
+                try {
+                    // London, Ontario coordinates
+                    const londonCoords = projection([-81.2453, 42.9849]);
+                    // Ottawa, Ontario coordinates
+                    const ottawaCoords = projection([-75.6972, 45.4215]);
+                    
+                    // Draw both markers
+                    const destinations = [
+                        { coords: londonCoords, name: "LONDON ON", color: [255, 215, 0] },
+                        { coords: ottawaCoords, name: "OTTAWA", color: [255, 165, 0] }
+                    ];
+                    
+                    destinations.forEach(dest => {
+                        if (!dest.coords || !isFinite(dest.coords[0]) || !isFinite(dest.coords[1])) {
+                            return;
+                        }
+                        
+                        p.push();
+                        
+                        // Pulsing glow
+                        const pulseSize = 60 + 10 * p.sin(p.frameCount * 0.05);
+                        const glowCol = p.color(...dest.color);
+                        glowCol.setAlpha(60);
+                        p.fill(glowCol);
+                        p.noStroke();
+                        p.circle(dest.coords[0], dest.coords[1], pulseSize / zoomLevel);
+                        
+                        // Main marker
+                        p.fill(...dest.color);
+                        p.stroke(139, 69, 19);
+                        p.strokeWeight(3 / zoomLevel);
+                        p.circle(dest.coords[0], dest.coords[1], 20 / zoomLevel);
+                        
+                        // Inner star
+                        p.fill(139, 69, 19);
+                        p.noStroke();
+                        p.textAlign(p.CENTER, p.CENTER);
+                        p.textSize(14 / zoomLevel);
+                        p.text('★', dest.coords[0], dest.coords[1]);
+                        
+                        // Label
+                        p.fill(0, 0, 0, 200);
+                        p.noStroke();
+                        const labelWidth = p.textWidth(dest.name) + 20;
+                        p.rect(dest.coords[0] - labelWidth / (2 * zoomLevel), dest.coords[1] + 25 / zoomLevel, 
+                               labelWidth / zoomLevel, 20 / zoomLevel, 3 / zoomLevel);
+                        
+                        p.fill(...dest.color);
+                        p.textSize(11 / zoomLevel);
+                        p.textStyle(p.BOLD);
+                        p.text(dest.name, dest.coords[0], dest.coords[1] + 35 / zoomLevel);
+                        
+                        p.pop();
+                    });
+                } catch (error) {
+                    console.error('Error drawing Ontario destinations:', error);
+                }
+            }
+            
+            function drawTimelineOverlay(p) {
+                const timelineHeight = 250; // Good height from previous version
+                const timelineY = HEIGHT - timelineHeight;
+                
+                // Semi-transparent background
+                p.push();
+                p.fill(245, 222, 179, 240);
+                p.stroke(139, 69, 19);
+                p.strokeWeight(3);
+                p.rect(0, timelineY, WIDTH, timelineHeight);
+                
+                // Timeline title
+                p.fill(101, 67, 33);
+                p.noStroke();
+                p.textAlign(p.CENTER, p.TOP);
+                p.textSize(13);
+                p.textStyle(p.BOLD);
+                p.text("RARE BOOKS TIMELINE: 2,750 YEARS FROM ANCIENT GREECE TO ONTARIO", WIDTH / 2, timelineY + 8);
+                
+                // Scroll hint
+                p.fill(139, 69, 19);
+                p.textSize(9);
+                p.textStyle(p.ITALIC);
+                p.text("↕ Scroll over timeline to see all books", WIDTH / 2, timelineY + 25);
+                
+                // Timeline parameters
+                const startYear = -750; // Homer's Odyssey (750 BCE)
+                const endYear = 2000; // University of Ottawa collection
+                const yearSpan = endYear - startYear; // 2750 years
+                
+                const timelineLeft = 180;
+                const timelineRight = WIDTH - 120;
+                const timelineWidth = timelineRight - timelineLeft;
+                
+                const rowHeight = 28;
+                const contentStartY = timelineY + 45;
+                const visibleHeight = timelineHeight - 55;
+                
+                // Calculate total height needed
+                const totalContentHeight = agents.length * rowHeight;
+                const maxScroll = Math.max(0, totalContentHeight - visibleHeight);
+                
+                // Initialize scroll offset if not exists
+                if (typeof p.timelineScrollOffset === 'undefined') {
+                    p.timelineScrollOffset = 0;
+                }
+                
+                // Clamp scroll offset
+                p.timelineScrollOffset = Math.max(0, Math.min(maxScroll, p.timelineScrollOffset));
+                
+                // Create clipping region for scrollable content
+                p.drawingContext.save();
+                p.drawingContext.beginPath();
+                p.drawingContext.rect(0, contentStartY, WIDTH, visibleHeight);
+                p.drawingContext.clip();
+                
+                // Apply scroll offset
+                const scrolledStartY = contentStartY - p.timelineScrollOffset;
+                
+                // Ontario convergence point
+                const londonX = timelineRight;
+                
+                // Draw Ontario convergence label
+                p.push();
+                p.fill(204, 51, 51);
+                p.textAlign(p.RIGHT, p.CENTER);
+                p.textSize(10);
+                p.textStyle(p.BOLD);
+                p.text("ONTARIO", londonX + 100, scrolledStartY + (agents.length * rowHeight) / 2 - 8);
+                p.text("CONVERGENCE", londonX + 100, scrolledStartY + (agents.length * rowHeight) / 2 + 4);
+                p.pop();
+                
+                // Draw convergence line
+                p.push();
+                p.stroke(204, 51, 51);
+                p.strokeWeight(3);
+                p.line(londonX, scrolledStartY - 10, londonX, scrolledStartY + agents.length * rowHeight + 10);
+                p.pop();
+                
+                // Reset hovered dot
+                hoveredTimelineDot = null;
+                
+                // Draw each incunabulum timeline
+                agents.forEach((agent, idx) => {
+                    const y = scrolledStartY + idx * rowHeight;
+                    
+                    // Skip if outside visible area (optimization)
+                    if (y < contentStartY - rowHeight || y > contentStartY + visibleHeight + rowHeight) {
+                        return;
+                    }
+                    
+                    // Manuscript label on left
+                    p.push();
+                    
+                    // Get text dimensions
+                    p.textSize(10);
+                    p.textStyle(p.BOLD);
+                    const labelText = agent.metadata.title.toUpperCase();
+                    const textW = p.textWidth(labelText);
+                    const padding = 6;
+                    const boxW = textW + padding * 2;
+                    const boxH = 18;
+                    const labelX = timelineLeft - 15 - boxW;
+                    
+                    // Background box
+                    p.fill(agent.color);
+                    p.noStroke();
+                    p.rect(labelX, y - boxH / 2, boxW, boxH, 3);
+                    
+                    // Text
+                    p.fill(255);
+                    p.textAlign(p.CENTER, p.CENTER);
+                    p.text(labelText, labelX + boxW / 2, y);
+                    p.pop();
+                    
+                    if (!agent.journeyPath || agent.journeyPath.length === 0) return;
+                    
+                    // Extract years from journey path
+                    const events = agent.journeyPath.map(j => {
+                        const yearMatch = j.time.match(/-?\d+/);
+                        let year = yearMatch ? parseInt(yearMatch[0]) : startYear;
+                        // Handle BCE dates
+                        if (j.time.includes('BCE')) {
+                            year = -Math.abs(year);
+                        }
+                        return {
+                            year: year,
+                            location: j.location,
+                            time: j.time,
+                            event: j.event,
+                            role: j.role
+                        };
+                    });
+                    
+                    // Add final destination (London ON or Ottawa depending on manuscript)
+                    const lastEvent = events[events.length - 1];
+                    const ottawaBooks = ['champlain_oeuvres', 'homer_odyssey_dacier', 'etat_de_la_france', 
+                                        'marivaux_paysan', 'rousseau_oeuvres', 'pinkerton_geography', 
+                                        'casgrain_legendes', 'villeneuve_comedie', 'royal_republic_colony', 
+                                        'bourgeois_ecume', 'cervantes_nouvelles_1731'];
+                    
+                    const finalDestination = ottawaBooks.includes(agent.id) ? 
+                        {
+                            year: 2000,
+                            location: "Ottawa, Ontario",
+                            time: "20th-21st century",
+                            event: "University of Ottawa collection",
+                            role: "final_collection"
+                        } : 
+                        {
+                            year: 1950,
+                            location: "London, Ontario",
+                            time: "20th century",
+                            event: "Barnett Collection acquisition",
+                            role: "final_collection"
+                        };
+                    events.push(finalDestination);
+                    
+                    // Draw dotted timeline line
+                    p.push();
+                    p.stroke(agent.color);
+                    p.strokeWeight(1.5);
+                    p.drawingContext.setLineDash([4, 4]);
+                    
+                    for (let i = 0; i < events.length - 1; i++) {
+                        const x1 = timelineLeft + ((events[i].year - startYear) / yearSpan) * timelineWidth;
+                        const x2 = timelineLeft + ((events[i + 1].year - startYear) / yearSpan) * timelineWidth;
+                        p.line(x1, y, x2, y);
+                    }
+                    
+                    // Draw line to London convergence
+                    const lastX = timelineLeft + ((events[events.length - 2].year - startYear) / yearSpan) * timelineWidth;
+                    p.line(lastX, y, londonX, y);
+                    
+                    p.drawingContext.setLineDash([]);
+                    p.pop();
+                    
+                    // Draw event dots
+                    events.forEach((event, i) => {
+                        if (i === events.length - 1) return; // Skip London dot (drawn separately)
+                        
+                        const x = timelineLeft + ((event.year - startYear) / yearSpan) * timelineWidth;
+                        
+                        // Check if mouse is hovering over this dot
+                        const dist = Math.sqrt((p.mouseX - x) ** 2 + (p.mouseY - y) ** 2);
+                        const isHovered = dist < 8;
+                        
+                        // Event dot
+                        p.push();
+                        p.fill(agent.color);
+                        p.stroke(255);
+                        p.strokeWeight(isHovered ? 3 : 2);
+                        p.circle(x, y, isHovered ? 12 : 10);
+                        p.pop();
+                        
+                        // Store dot info for tooltip
+                        if (isHovered) {
+                            hoveredTimelineDot = {
+                                x: x,
+                                y: y,
+                                manuscript: agent.metadata.title,
+                                location: event.location,
+                                time: event.time,
+                                event: event.event,
+                                role: event.role,
+                                color: agent.color
+                            };
+                        }
+                        
+                        // Year label (only for start and key events)
+                        if (i === 0 || i === events.length - 2) {
+                            p.push();
+                            
+                            // Get text dimensions
+                            p.textSize(9);
+                            const labelText = event.time;
+                            const textW = p.textWidth(labelText);
+                            const padding = 4;
+                            const boxW = textW + padding * 2;
+                            const boxH = 14;
+                            const labelY = y + 10;
+                            
+                            // Background box for better readability
+                            p.fill(245, 222, 179, 200);
+                            p.stroke(139, 69, 19);
+                            p.strokeWeight(1);
+                            p.rect(x - boxW / 2, labelY, boxW, boxH, 2);
+                            
+                            // Text
+                            p.fill(101, 67, 33);
+                            p.noStroke();
+                            p.textAlign(p.CENTER, p.TOP);
+                            p.textStyle(p.BOLD);
+                            p.text(labelText, x, labelY + 2);
+                            p.pop();
+                        }
+                    });
+                    
+                    // Draw London convergence dot for this manuscript
+                    const londonDist = Math.sqrt((p.mouseX - londonX) ** 2 + (p.mouseY - y) ** 2);
+                    const londonHovered = londonDist < 10;
+                    
+                    p.push();
+                    p.fill(agent.color);
+                    p.stroke(255);
+                    p.strokeWeight(londonHovered ? 3 : 2);
+                    p.circle(londonX, y, londonHovered ? 14 : 12);
+                    p.pop();
+                    
+                    // London dot tooltip
+                    if (londonHovered) {
+                        const lastEvent = events[events.length - 1];
+                        hoveredTimelineDot = {
+                            x: londonX,
+                            y: y,
+                            manuscript: agent.metadata.title,
+                            location: lastEvent.location,
+                            time: lastEvent.time,
+                            event: lastEvent.event,
+                            role: lastEvent.role,
+                            color: agent.color
+                        };
+                    }
+                });
+                
+                // Draw manuscript count at convergence
+                p.push();
+                p.fill(204, 51, 51);
+                p.stroke(255);
+                p.strokeWeight(2);
+                p.circle(londonX, scrolledStartY + (agents.length * rowHeight) / 2, 20);
+                p.fill(255);
+                p.noStroke();
+                p.textAlign(p.CENTER, p.CENTER);
+                p.textSize(12);
+                p.textStyle(p.BOLD);
+                p.text(agents.length, londonX, scrolledStartY + (agents.length * rowHeight) / 2);
+                p.pop();
+                
+                // Restore clipping context
+                p.drawingContext.restore();
+                
+                // Draw scroll indicators if needed
+                if (maxScroll > 0) {
+                    p.push();
+                    p.fill(139, 69, 19, 180);
+                    p.noStroke();
+                    
+                    // Up arrow
+                    if (p.timelineScrollOffset > 0) {
+                        p.triangle(WIDTH - 30, contentStartY + 10,
+                                  WIDTH - 40, contentStartY + 20,
+                                  WIDTH - 20, contentStartY + 20);
+                    }
+                    
+                    // Down arrow
+                    if (p.timelineScrollOffset < maxScroll) {
+                        p.triangle(WIDTH - 30, contentStartY + visibleHeight - 10,
+                                  WIDTH - 40, contentStartY + visibleHeight - 20,
+                                  WIDTH - 20, contentStartY + visibleHeight - 20);
+                    }
+                    p.pop();
+                }
+                
+                // Draw tooltip if hovering over a dot
+                if (hoveredTimelineDot) {
+                    drawTimelineTooltip(p, hoveredTimelineDot);
+                }
+                
+                p.pop();
+            }
+            
+            function drawTimelineTooltip(p, dot) {
+                const padding = 12;
+                const lineHeight = 14;
+                
+                // Tooltip content
+                const lines = [
+                    `${dot.manuscript}`,
+                    `Location: ${dot.location}`,
+                    `Time: ${dot.time}`,
+                    `Event: ${dot.event || 'Journey waypoint'}`
+                ];
+                
+                // Calculate tooltip size
+                p.textSize(11);
+                const maxWidth = Math.max(...lines.map(line => p.textWidth(line)));
+                const tooltipWidth = maxWidth + padding * 2;
+                const tooltipHeight = lines.length * lineHeight + padding * 2;
+                
+                // Position tooltip (above dot, or below if near top)
+                let tooltipX = dot.x - tooltipWidth / 2;
+                let tooltipY = dot.y - tooltipHeight - 15;
+                
+                // Keep tooltip on screen
+                if (tooltipX < 10) tooltipX = 10;
+                if (tooltipX + tooltipWidth > WIDTH - 10) tooltipX = WIDTH - 10 - tooltipWidth;
+                if (tooltipY < HEIGHT - 200) tooltipY = dot.y + 15;
+                
+                // Draw tooltip background
+                p.push();
+                p.fill(0, 0, 0, 220);
+                p.stroke(dot.color);
+                p.strokeWeight(2);
+                p.rect(tooltipX, tooltipY, tooltipWidth, tooltipHeight, 5);
+                
+                // Draw tooltip text
+                p.fill(255);
+                p.noStroke();
+                p.textAlign(p.LEFT, p.TOP);
+                p.textSize(11);
+                
+                lines.forEach((line, i) => {
+                    if (i === 0) {
+                        p.textStyle(p.BOLD);
+                        p.fill(dot.color);
+                    } else {
+                        p.textStyle(p.NORMAL);
+                        p.fill(255);
+                    }
+                    p.text(line, tooltipX + padding, tooltipY + padding + i * lineHeight);
+                });
+                
+                // Draw pointer to dot
+                p.fill(0, 0, 0, 220);
+                p.stroke(dot.color);
+                p.strokeWeight(2);
+                p.triangle(
+                    dot.x, dot.y - 5,
+                    dot.x - 6, tooltipY + tooltipHeight,
+                    dot.x + 6, tooltipY + tooltipHeight
+                );
+                
+                p.pop();
+            }
+        };
+        
+        // Start loading data, then initialize p5
+        (async () => {
+            const dataLoaded = await loadWorldData();
+            if (dataLoaded) {
+                // Now that data is loaded and sketch is defined, initialize p5
+                new p5(sketch);
+            }
+        })();
+    </script>
+</body>
+</html>
