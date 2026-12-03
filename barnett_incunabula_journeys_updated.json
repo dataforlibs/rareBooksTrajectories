@@ -1,0 +1,864 @@
+{
+  "750 BCE": [
+    {
+      "event": "Homer composes the Odyssey",
+      "location": "Ancient Greece",
+      "modern_name": "Greece",
+      "coordinates": {
+        "latitude": 38.2749,
+        "longitude": 23.8103
+      },
+      "country": "Greece",
+      "region": "Ancient Greece",
+      "role": "original_composition_location",
+      "period": "c. 8th century BCE",
+      "manuscript": "homer_odyssey_dacier",
+      "author": "Homer",
+      "manuscript_count": 1
+    }
+  ],
+  "1170 CE": [
+    {
+      "event": "Gregory IX (Ugolino) birth",
+      "location": "Lazio region",
+      "modern_name": "Roma, Italy",
+      "coordinates": {
+        "latitude": 41.9028,
+        "longitude": 12.4964
+      },
+      "country": "Italy",
+      "region": "Lazio",
+      "role": "author_origin",
+      "period": "c. 1170 CE",
+      "manuscript": "decretalis_gregorii_ix",
+      "author": "Pope Gregory IX (Ugolino)",
+      "manuscript_count": 1
+    }
+  ],
+  "1230 CE": [
+    {
+      "event": "Decretalis Gregorii IX composition",
+      "location": "Rome",
+      "modern_name": "Roma, Italy",
+      "coordinates": {
+        "latitude": 41.9028,
+        "longitude": 12.4964
+      },
+      "country": "Italy",
+      "region": "Lazio",
+      "role": "original_composition_location",
+      "period": "1230 CE (reworked 1234)",
+      "manuscript": "decretalis_gregorii_ix",
+      "author": "Pope Gregory IX",
+      "work_type": "Canon law collection",
+      "manuscript_count": 1
+    }
+  ],
+  "1241 CE": [
+    {
+      "event": "First glosses on Decretalis by Bernardus",
+      "location": "Parma",
+      "modern_name": "Parma, Italy",
+      "coordinates": {
+        "latitude": 44.8015,
+        "longitude": 10.3279
+      },
+      "country": "Italy",
+      "region": "Emilia-Romagna",
+      "role": "scholarly_commentary_location",
+      "period": "1241-1243 CE",
+      "manuscript": "decretalis_gregorii_ix",
+      "scholar": "Bernardus of Parma (d. 1263)",
+      "manuscript_count": 1
+    }
+  ],
+  "1388 CE": [
+    {
+      "event": "Johannes Turrecremata birth",
+      "location": "Spain",
+      "modern_name": "Valladolid, Spain",
+      "coordinates": {
+        "latitude": 41.6528,
+        "longitude": -4.7245
+      },
+      "country": "Spain",
+      "region": "Castile and León",
+      "role": "author_origin",
+      "period": "1388 CE",
+      "manuscript": "turrecremata_quaestiones",
+      "author": "Johannes Turrecremata",
+      "manuscript_count": 1
+    }
+  ],
+  "1400 CE": [
+    {
+      "event": "Henrici Harp birth",
+      "location": "Erp",
+      "modern_name": "Erp, Netherlands",
+      "coordinates": {
+        "latitude": 51.5997,
+        "longitude": 5.6061
+      },
+      "country": "Netherlands",
+      "region": "North Brabant",
+      "role": "author_origin",
+      "period": "1400-1410 CE",
+      "manuscript": "henrici_harp_speculum",
+      "author": "Henrici Harp (mystic author and preacher)",
+      "manuscript_count": 1
+    }
+  ],
+  "1456 CE": [
+    {
+      "event": "Turrecremata becomes Abbot of Subiaco",
+      "location": "Subiaco",
+      "modern_name": "Subiaco, Italy",
+      "coordinates": {
+        "latitude": 41.9253,
+        "longitude": 13.0928
+      },
+      "country": "Italy",
+      "region": "Lazio",
+      "role": "ecclesiastical_center",
+      "period": "1456 CE",
+      "manuscript": "turrecremata_quaestiones",
+      "institution": "Monastery of Santa Scolastica",
+      "manuscript_count": 1
+    }
+  ],
+  "1465 CE": [
+    {
+      "event": "First printing press in Italy established at Subiaco",
+      "location": "Subiaco",
+      "modern_name": "Subiaco, Italy",
+      "coordinates": {
+        "latitude": 41.9253,
+        "longitude": 13.0928
+      },
+      "country": "Italy",
+      "region": "Lazio",
+      "role": "printing_innovation_location",
+      "period": "1465 CE",
+      "manuscript": "turrecremata_quaestiones",
+      "printers": "Konrad Sweynheim & Arnold Pannartz",
+      "patron": "Johannes Turrecremata",
+      "manuscript_count": 1
+    }
+  ],
+  "1474 CE": [
+    {
+      "event": "Henrici Harp Speculum aureum printed",
+      "location": "Mainz",
+      "modern_name": "Mainz, Germany",
+      "coordinates": {
+        "latitude": 49.9929,
+        "longitude": 8.2473
+      },
+      "country": "Germany",
+      "region": "Rhineland-Palatinate",
+      "role": "printing_location",
+      "period": "28 September 1474",
+      "manuscript": "henrici_harp_speculum",
+      "printer": "Peter Schoeffer",
+      "work": "Speculum aureum decem praeceptorum Die",
+      "printer_mark": "First printer's mark ever used (from 1462 Bible)",
+      "manuscript_count": 1
+    }
+  ],
+  "1478 CE": [
+    {
+      "event": "Decretalis Gregorii IX with glosses printed",
+      "location": "Basel",
+      "modern_name": "Basel, Switzerland",
+      "coordinates": {
+        "latitude": 47.5596,
+        "longitude": 7.5886
+      },
+      "country": "Switzerland",
+      "region": "Basel-Stadt",
+      "role": "printing_location",
+      "period": "19 August 1478",
+      "manuscript": "decretalis_gregorii_ix",
+      "printer": "Michael Wenszler (from Strasbourg)",
+      "work": "Decretalium libri V with Bernardus glosses",
+      "special_features": "Hebrew manuscript strips used in binding",
+      "manuscript_count": 1
+    }
+  ],
+  "1481 CE": [
+    {
+      "event": "Turrecremata works printed together",
+      "location": "Basel",
+      "modern_name": "Basel, Switzerland",
+      "coordinates": {
+        "latitude": 47.5596,
+        "longitude": 7.5886
+      },
+      "country": "Switzerland",
+      "region": "Basel-Stadt",
+      "role": "printing_location",
+      "period": "28 September 1481",
+      "manuscript": "turrecremata_quaestiones",
+      "printer": "Johann Amerbach (originally from Reutlingen)",
+      "works": [
+        "Flos theologiae (Nicolaus de Byard)",
+        "Quaestiones Evangelicorum (Turrecremata)"
+      ],
+      "manuscript_count": 1
+    }
+  ],
+  "1494 CE": [
+    {
+      "event": "Historia Alexandri magni printed",
+      "location": "Strasbourg",
+      "modern_name": "Strasbourg, France",
+      "coordinates": {
+        "latitude": 48.5734,
+        "longitude": 7.7521
+      },
+      "country": "France",
+      "region": "Grand Est",
+      "role": "printing_location",
+      "period": "26 May 1494",
+      "manuscript": "leo_archipresbyter_historia",
+      "printer": "Jordanus de Quedlinburg (Georg Husner)",
+      "work": "Historia Alexandri magni regis macedonie de preliis",
+      "reprint_of": "1489 and 1486 editions by same printer",
+      "manuscript_count": 1
+    }
+  ],
+  "1567 CE": [
+    {
+      "event": "Samuel de Champlain birth",
+      "location": "Brouage",
+      "modern_name": "Brouage, France",
+      "coordinates": {
+        "latitude": 45.8547,
+        "longitude": -1.0711
+      },
+      "country": "France",
+      "region": "Nouvelle-Aquitaine",
+      "role": "author_origin",
+      "period": "1567 CE",
+      "manuscript": "champlain_oeuvres",
+      "author": "Samuel de Champlain (1567-1635)",
+      "manuscript_count": 1
+    }
+  ],
+  "1592 CE": [
+    {
+      "event": "Novelas ejemplares written in Córdoba prison",
+      "location": "Córdoba",
+      "modern_name": "Córdoba, Spain",
+      "coordinates": {
+        "latitude": 37.8882,
+        "longitude": -4.7794
+      },
+      "country": "Spain",
+      "region": "Andalusia",
+      "role": "composition_location",
+      "period": "1592 CE",
+      "manuscript": "cervantes_nouvelles_1731",
+      "author": "Miguel de Cervantes Saavedra",
+      "significance": "Written during imprisonment for financial irregularities",
+      "manuscript_count": 1
+    }
+  ],
+  "1596 CE": [
+    {
+      "event": "Novelas ejemplares written in Seville",
+      "location": "Seville",
+      "modern_name": "Seville, Spain",
+      "coordinates": {
+        "latitude": 37.3886,
+        "longitude": -5.9823
+      },
+      "country": "Spain",
+      "region": "Andalusia",
+      "role": "composition_location",
+      "period": "1596-1600 CE",
+      "manuscript": "cervantes_nouvelles_1731",
+      "author": "Miguel de Cervantes Saavedra",
+      "significance": "Primary writing location; stories like 'Rinconete y Cortadillo' written and set here",
+      "manuscript_count": 1
+    }
+  ],
+  "1597 CE": [
+    {
+      "event": "Novelas ejemplares written in Crown Jail of Seville",
+      "location": "Seville",
+      "modern_name": "Seville, Spain",
+      "coordinates": {
+        "latitude": 37.3886,
+        "longitude": -5.9823
+      },
+      "country": "Spain",
+      "region": "Andalusia",
+      "role": "composition_location",
+      "period": "1597 CE",
+      "manuscript": "cervantes_nouvelles_1731",
+      "author": "Miguel de Cervantes Saavedra",
+      "significance": "Continued writing during imprisonment",
+      "manuscript_count": 1
+    }
+  ],
+  "1598 CE": [
+    {
+      "event": "Turrecremata volume rebound",
+      "location": "Louvain",
+      "modern_name": "Leuven, Belgium",
+      "coordinates": {
+        "latitude": 50.8798,
+        "longitude": 4.7005
+      },
+      "country": "Belgium",
+      "region": "Flemish Brabant",
+      "role": "bookbinding_location",
+      "period": "1598 CE",
+      "manuscript": "turrecremata_quaestiones",
+      "bookbinder": "Jacob Pandelaert's studio (I.P. monogram)",
+      "binding_features": "Yellow-ivory skin, blind-stamped panels, 12 portraits",
+      "manuscript_count": 1
+    }
+  ],
+  "1603 CE": [
+    {
+      "event": "Champlain's first voyage to Canada",
+      "location": "Québec region",
+      "modern_name": "Québec City, Canada",
+      "coordinates": {
+        "latitude": 46.8139,
+        "longitude": -71.208
+      },
+      "country": "Canada",
+      "region": "Québec",
+      "role": "exploration_location",
+      "period": "1603-1635 CE",
+      "manuscript": "champlain_oeuvres",
+      "significance": "Founded Québec City in 1608, explored and mapped New France",
+      "manuscript_count": 1
+    }
+  ],
+  "1604 CE": [
+    {
+      "event": "Novelas ejemplares continued in Valladolid",
+      "location": "Valladolid",
+      "modern_name": "Valladolid, Spain",
+      "coordinates": {
+        "latitude": 41.6528,
+        "longitude": -4.7245
+      },
+      "country": "Spain",
+      "region": "Castile and León",
+      "role": "composition_location",
+      "period": "1604-1607 CE",
+      "manuscript": "cervantes_nouvelles_1731",
+      "author": "Miguel de Cervantes Saavedra",
+      "significance": "Continued assembling collection",
+      "manuscript_count": 1
+    }
+  ],
+  "1607 CE": [
+    {
+      "event": "Novelas ejemplares finalized in Madrid",
+      "location": "Madrid",
+      "modern_name": "Madrid, Spain",
+      "coordinates": {
+        "latitude": 40.4168,
+        "longitude": -3.7038
+      },
+      "country": "Spain",
+      "region": "Community of Madrid",
+      "role": "composition_location",
+      "period": "1607-1612 CE",
+      "manuscript": "cervantes_nouvelles_1731",
+      "author": "Miguel de Cervantes Saavedra",
+      "significance": "Final compilation of the 12 stories",
+      "manuscript_count": 1
+    }
+  ],
+  "1613 CE": [
+    {
+      "event": "Novelas ejemplares published in Madrid",
+      "location": "Madrid",
+      "modern_name": "Madrid, Spain",
+      "coordinates": {
+        "latitude": 40.4168,
+        "longitude": -3.7038
+      },
+      "country": "Spain",
+      "region": "Community of Madrid",
+      "role": "publication_location",
+      "period": "July 1613 CE",
+      "manuscript": "cervantes_nouvelles_1731",
+      "author": "Miguel de Cervantes Saavedra",
+      "printer": "Juan de la Cuesta",
+      "publisher": "Francisco de Robles (bookseller)",
+      "format": "12 exemplary novels (Novelas ejemplares)",
+      "manuscript_count": 1
+    }
+  ],
+  "1688 CE": [
+    {
+      "event": "Marivaux birth",
+      "location": "Paris",
+      "modern_name": "Paris, France",
+      "coordinates": {
+        "latitude": 48.8566,
+        "longitude": 2.3522
+      },
+      "country": "France",
+      "region": "Île-de-France",
+      "role": "author_origin",
+      "period": "1688 CE",
+      "manuscript": "marivaux_paysan",
+      "author": "Pierre Carlet de Chamblain de Marivaux (1688-1763)",
+      "manuscript_count": 1
+    }
+  ],
+  "1712 CE": [
+    {
+      "event": "Jean-Jacques Rousseau birth",
+      "location": "Geneva",
+      "modern_name": "Geneva, Switzerland",
+      "coordinates": {
+        "latitude": 46.2044,
+        "longitude": 6.1432
+      },
+      "country": "Switzerland",
+      "region": "Geneva",
+      "role": "author_origin",
+      "period": "1712 CE",
+      "manuscript": "rousseau_oeuvres",
+      "author": "Jean-Jacques Rousseau (1712-1778)",
+      "manuscript_count": 1
+    }
+  ],
+  "1716 CE": [
+    {
+      "event": "Madame Dacier's French translation published",
+      "location": "Paris",
+      "modern_name": "Paris, France",
+      "coordinates": {
+        "latitude": 48.8566,
+        "longitude": 2.3522
+      },
+      "country": "France",
+      "region": "Île-de-France",
+      "role": "translation_publication",
+      "period": "1716 CE",
+      "manuscript": "homer_odyssey_dacier",
+      "translator": "Madame Dacier (Anne), m. 1720",
+      "publisher": "Aux dépens de Rigaud",
+      "special_note": "From library of J.J. de Bure",
+      "collection": "Charles Le Blanc collection for history of translation",
+      "manuscript_count": 1
+    }
+  ],
+  "1718 CE": [
+    {
+      "event": "L'Etat de la France published",
+      "location": "Paris",
+      "modern_name": "Paris, France",
+      "coordinates": {
+        "latitude": 48.8566,
+        "longitude": 2.3522
+      },
+      "country": "France",
+      "region": "Île-de-France",
+      "role": "publication_location",
+      "period": "1718 CE",
+      "manuscript": "etat_de_la_france",
+      "publisher": "Chez G. Cavelier",
+      "format": "3 volumes with coats of arms",
+      "manuscript_count": 1
+    }
+  ],
+  "1720 CE": [
+    {
+      "event": "French translation by Saint Martin de Chassonville",
+      "location": "Paris",
+      "modern_name": "Paris, France",
+      "coordinates": {
+        "latitude": 48.8566,
+        "longitude": 2.3522
+      },
+      "country": "France",
+      "region": "Île-de-France",
+      "role": "translation_location",
+      "period": "c. 1700-1730 CE",
+      "manuscript": "cervantes_nouvelles_1731",
+      "translator": "Saint Martin de Chassonville (abbé)",
+      "work_type": "Spanish to French translation",
+      "manuscript_count": 1
+    }
+  ],
+  "1731 CE": [
+    {
+      "event": "French translation published in Amsterdam (3rd edition)",
+      "location": "Amsterdam",
+      "modern_name": "Amsterdam, Netherlands",
+      "coordinates": {
+        "latitude": 52.3676,
+        "longitude": 4.9041
+      },
+      "country": "Netherlands",
+      "region": "North Holland",
+      "role": "publication_location",
+      "period": "1731 CE",
+      "manuscript": "cervantes_nouvelles_1731",
+      "translator": "Saint Martin de Chassonville (abbé)",
+      "printer": "N. Étienne Lucas",
+      "edition": "Troisième édition, augmentée de plusieurs histoires",
+      "format": "2 vol., ill., 10 planches gravées ; 15 cm",
+      "significance": "Amsterdam was major center for French-language publishing",
+      "manuscript_count": 1
+    }
+  ],
+  "1764 CE": [
+    {
+      "event": "Le Paysan parvenu published",
+      "location": "Paris",
+      "modern_name": "Paris, France",
+      "coordinates": {
+        "latitude": 48.8566,
+        "longitude": 2.3522
+      },
+      "country": "France",
+      "region": "Île-de-France",
+      "role": "publication_location",
+      "period": "1764 CE",
+      "manuscript": "marivaux_paysan",
+      "publisher": "Chez Prault",
+      "manuscript_count": 1
+    }
+  ],
+  "1774 CE": [
+    {
+      "event": "Collection complète des Oeuvres published",
+      "location": "London",
+      "modern_name": "London, England",
+      "coordinates": {
+        "latitude": 51.5074,
+        "longitude": -0.1278
+      },
+      "country": "United Kingdom",
+      "region": "England",
+      "role": "publication_location",
+      "period": "1774-1783 CE",
+      "manuscript": "rousseau_oeuvres",
+      "publisher": "Londres: s.n.",
+      "format": "12 volumes illustrated, 30 cm",
+      "manuscript_count": 1
+    }
+  ],
+  "1811 CE": [
+    {
+      "event": "Modern geography published (3rd edition)",
+      "location": "London",
+      "modern_name": "London, England",
+      "coordinates": {
+        "latitude": 51.5074,
+        "longitude": -0.1278
+      },
+      "country": "United Kingdom",
+      "region": "England",
+      "role": "publication_location",
+      "period": "1811 CE",
+      "manuscript": "pinkerton_geography",
+      "authors": [
+        "Pinkerton, John (1758-1826)",
+        "Nicolle de La Croix, abbé (1704-1760)",
+        "Pond, John (1767-1836)"
+      ],
+      "publisher": "T. Cadell and W. Davies",
+      "edition": "3rd edition",
+      "format": "2 volumes with folding maps and diagrams",
+      "manuscript_count": 1
+    }
+  ],
+  "1826 CE": [
+    {
+      "event": "Charles-Honoré Laverdière birth",
+      "location": "Château-Richer",
+      "modern_name": "Château-Richer, Québec, Canada",
+      "coordinates": {
+        "latitude": 47.0333,
+        "longitude": -70.9333
+      },
+      "country": "Canada",
+      "region": "Québec",
+      "role": "editor_origin",
+      "period": "1826 CE",
+      "manuscript": "champlain_oeuvres",
+      "editor": "Charles-Honoré Laverdière (1826-1873)",
+      "manuscript_count": 1
+    }
+  ],
+  "1831 CE": [
+    {
+      "event": "Henri-Raymond Casgrain birth",
+      "location": "Rivière-Ouelle",
+      "modern_name": "Rivière-Ouelle, Québec, Canada",
+      "coordinates": {
+        "latitude": 47.4333,
+        "longitude": -70.0333
+      },
+      "country": "Canada",
+      "region": "Québec",
+      "role": "author_origin",
+      "period": "1831 CE",
+      "manuscript": "casgrain_legendes",
+      "author": "H.-R. Casgrain (Henri-Raymond) (1831-1904)",
+      "manuscript_count": 1
+    }
+  ],
+  "1837 CE": [
+    {
+      "event": "Joseph Royal birth",
+      "location": "Repentigny",
+      "modern_name": "Repentigny, Québec, Canada",
+      "coordinates": {
+        "latitude": 45.7421,
+        "longitude": -73.4501
+      },
+      "country": "Canada",
+      "region": "Québec",
+      "role": "author_origin",
+      "period": "1837 CE",
+      "manuscript": "royal_republic_colony",
+      "author": "Royal, Joseph (1837-1902)",
+      "manuscript_count": 1
+    }
+  ],
+  "1861 CE": [
+    {
+      "event": "Légendes canadiennes published",
+      "location": "Québec City",
+      "modern_name": "Québec City, Canada",
+      "coordinates": {
+        "latitude": 46.8139,
+        "longitude": -71.208
+      },
+      "country": "Canada",
+      "region": "Québec",
+      "role": "publication_location",
+      "period": "1861 CE",
+      "manuscript": "casgrain_legendes",
+      "publisher": "De l'atelier typographique de J.T. Brousseau",
+      "provenance": "Don de Paul Hare et Evan Dalrymple; propriétaire d'origine: John Ellis Hare",
+      "manuscript_count": 1
+    }
+  ],
+  "1870 CE": [
+    {
+      "event": "Oeuvres de Champlain published (2nd edition)",
+      "location": "Québec",
+      "modern_name": "Québec City, Canada",
+      "coordinates": {
+        "latitude": 46.8139,
+        "longitude": -71.208
+      },
+      "country": "Canada",
+      "region": "Québec",
+      "role": "publication_location",
+      "period": "1870 CE",
+      "manuscript": "champlain_oeuvres",
+      "publisher": "G.E. Desbarats",
+      "editor": "Charles-Honoré Laverdière",
+      "edition": "2e édition",
+      "format": "5 volumes in 2, illustrated, facsimiles, 27 cm",
+      "language": "French",
+      "manuscript_count": 1
+    }
+  ],
+  "1871 CE": [
+    {
+      "event": "La comédie infernale published",
+      "location": "Montréal",
+      "modern_name": "Montréal, Québec, Canada",
+      "coordinates": {
+        "latitude": 45.5017,
+        "longitude": -73.5673
+      },
+      "country": "Canada",
+      "region": "Québec",
+      "role": "publication_location",
+      "period": "1871-1872 CE",
+      "manuscript": "villeneuve_comedie",
+      "author": "Villeneuve, Alphonse (1843-1898)",
+      "publisher": "Franc-Parleurs",
+      "subject": "Grand Séminaire de Montréal, Sulpiciens, Anticatholicisme",
+      "provenance": "Don de Paul Hare et Evan Dalrymple; propriétaire d'origine: John Ellis Hare",
+      "manuscript_count": 1
+    }
+  ],
+  "1894 CE": [
+    {
+      "event": "A republic or a colony? published",
+      "location": "Montréal",
+      "modern_name": "Montréal, Québec, Canada",
+      "coordinates": {
+        "latitude": 45.5017,
+        "longitude": -73.5673
+      },
+      "country": "Canada",
+      "region": "Québec",
+      "role": "publication_location",
+      "period": "1894 CE",
+      "manuscript": "royal_republic_colony",
+      "publisher": "E. Senécal & Fils",
+      "subject": "Canada Politics and government 1867-1914",
+      "manuscript_count": 1
+    }
+  ],
+  "1904 CE": [
+    {
+      "event": "Henrici Harp examined by H.B. Witton",
+      "location": "Hamilton",
+      "modern_name": "Hamilton, Ontario, Canada",
+      "coordinates": {
+        "latitude": 43.2557,
+        "longitude": -79.8711
+      },
+      "country": "Canada",
+      "region": "Ontario",
+      "role": "scholarly_examination",
+      "period": "December 1904",
+      "manuscripts": [
+        "henrici_harp_speculum",
+        "leo_archipresbyter_historia"
+      ],
+      "scholar": "Henry Buckingham Witton (1831-1921)",
+      "manuscript_count": 2
+    }
+  ],
+  "1950 CE": [
+    {
+      "event": "Barnett Collection acquisition",
+      "location": "London",
+      "modern_name": "London, Ontario, Canada",
+      "coordinates": {
+        "latitude": 42.9849,
+        "longitude": -81.2453
+      },
+      "country": "Canada",
+      "region": "Ontario",
+      "role": "final_collection_location",
+      "period": "20th century",
+      "manuscripts": [
+        {
+          "name": "turrecremata_quaestiones",
+          "number": "12704"
+        },
+        {
+          "name": "henrici_harp_speculum",
+          "number": "12665"
+        },
+        {
+          "name": "gaufridus_de_trano_summa",
+          "number": "unknown"
+        },
+        {
+          "name": "leo_archipresbyter_historia",
+          "number": "unknown"
+        },
+        {
+          "name": "decretalis_gregorii_ix",
+          "number": "unknown"
+        }
+      ],
+      "collector": "John Davis Barnett",
+      "institution": "ARCC (Archives and Collections Centre), D.B. Weldon Library",
+      "manuscript_count": 5
+    }
+  ],
+  "1964 CE": [
+    {
+      "event": "D'écume et de vent published",
+      "location": "Paris",
+      "modern_name": "Paris, France",
+      "coordinates": {
+        "latitude": 48.8566,
+        "longitude": 2.3522
+      },
+      "country": "France",
+      "region": "Île-de-France",
+      "role": "publication_location",
+      "period": "1964 CE",
+      "manuscript": "bourgeois_ecume",
+      "author": "Bourgeois, Gaston",
+      "publisher": "Éditions de la Revue moderne",
+      "provenance": "Bernard-Paul Robert (30-022)",
+      "edition": "Limited edition: 460 numbered copies (10 on Japan paper, 450 on Alpha)",
+      "manuscript_count": 1
+    }
+  ],
+  "2000 CE": [
+    {
+      "event": "Champlain's Oeuvres in University of Ottawa collection",
+      "location": "Ottawa",
+      "modern_name": "Ottawa, Ontario, Canada",
+      "coordinates": {
+        "latitude": 45.4215,
+        "longitude": -75.6972
+      },
+      "country": "Canada",
+      "region": "Ontario",
+      "role": "final_collection_location",
+      "period": "20th-21st century",
+      "manuscript": "champlain_oeuvres",
+      "institution": "University of Ottawa, Archives and Special Collections, Rare Books",
+      "identifier": "OCLC: (OCoLC)19884071",
+      "manuscript_count": 1
+    },
+    {
+      "event": "Rare Books Collection at University of Ottawa",
+      "location": "Ottawa",
+      "modern_name": "Ottawa, Ontario, Canada",
+      "coordinates": {
+        "latitude": 45.4215,
+        "longitude": -75.6972
+      },
+      "country": "Canada",
+      "region": "Ontario",
+      "role": "final_collection_location",
+      "period": "20th-21st century",
+      "manuscripts": [
+        {
+          "name": "homer_odyssey_dacier",
+          "collection": "Charles Le Blanc collection"
+        },
+        {
+          "name": "etat_de_la_france"
+        },
+        {
+          "name": "marivaux_paysan"
+        },
+        {
+          "name": "rousseau_oeuvres"
+        },
+        {
+          "name": "pinkerton_geography"
+        },
+        {
+          "name": "casgrain_legendes",
+          "provenance": "Hare collection"
+        },
+        {
+          "name": "villeneuve_comedie",
+          "provenance": "Hare collection"
+        },
+        {
+          "name": "royal_republic_colony"
+        },
+        {
+          "name": "bourgeois_ecume",
+          "provenance": "Bernard-Paul Robert"
+        }
+      ],
+      "institution": "University of Ottawa, Archives and Special Collections, Rare Books",
+      "manuscript_count": 9
+    }
+  ]
+}
