@@ -1,0 +1,62 @@
+{
+  "turrecremata_quaestiones": {
+    "title": "Turrecremata's Quaestiones",
+    "full_title": "Flos theologiae & Quaestiones Evangelicorum",
+    "color": "#c0392b",
+    "symbol": "circle",
+    "author": "Johannes Turrecremata & Nicolaus de Byard",
+    "date": "1481",
+    "printer": "Johann Amerbach",
+    "place": "Basel"
+  },
+  "henrici_harp_speculum": {
+    "title": "Henrici Harp's Speculum",
+    "full_title": "Speculum aureum decem praeceptorum Die",
+    "color": "#2980b9",
+    "symbol": "square",
+    "author": "Henrici Harp (Henricus Harphius)",
+    "date": "1474",
+    "printer": "Peter Schoeffer",
+    "place": "Mainz"
+  },
+  "gaufridus_de_trano_summa": {
+    "title": "Gaufridus's Summa",
+    "full_title": "Summa super titulus Decretalium",
+    "color": "#27ae60",
+    "symbol": "triangle",
+    "author": "Gaufridus de Trano (Goffredus)",
+    "date": "1491",
+    "printer": "Unknown",
+    "place": "Unknown"
+  },
+  "leo_archipresbyter_historia": {
+    "title": "Leo's Historia Alexandri",
+    "full_title": "Historia Alexandri magni regis macedonie de preliis",
+    "color": "#f39c12",
+    "symbol": "diamond",
+    "author": "Leo Archipresbyter",
+    "date": "1494",
+    "printer": "Jordanus de Quedlinburg (Georg Husner)",
+    "place": "Strasbourg"
+  },
+  "decretalis_gregorii_ix": {
+    "title": "Decretalis Gregorii IX",
+    "full_title": "Decretalium libri V cum ordinaria glossa Bernhardi",
+    "color": "#8e44ad",
+    "symbol": "star",
+    "author": "Pope Gregory IX with glosses by Bernardus of Parma",
+    "date": "1478",
+    "printer": "Michael Wenszler",
+    "place": "Basel"
+  },
+  "champlain_oeuvres": {
+    "title": "Champlain's Oeuvres",
+    "full_title": "Oeuvres de Champlain",
+    "color": "#e74c3c",
+    "symbol": "pentagon",
+    "author": "Samuel de Champlain (1567-1635), edited by C.-H. Laverdière (1826-1873)",
+    "date": "1870",
+    "printer": "G.E. Desbarats",
+    "place": "Québec"
+  }
+}

@@ -1,0 +1,309 @@
+{
+  "1567 CE": [
+    {
+      "event": "Samuel de Champlain birth",
+      "location": "Brouage",
+      "modern_name": "Brouage, France",
+      "coordinates": { "latitude": 45.8547, "longitude": -1.0711 },
+      "country": "France",
+      "region": "Nouvelle-Aquitaine",
+      "role": "author_origin",
+      "period": "1567 CE",
+      "manuscript": "champlain_oeuvres",
+      "author": "Samuel de Champlain (1567-1635)",
+      "manuscript_count": 1
+    }
+  ],
+  "1603 CE": [
+    {
+      "event": "Champlain's first voyage to Canada",
+      "location": "Québec region",
+      "modern_name": "Québec City, Canada",
+      "coordinates": { "latitude": 46.8139, "longitude": -71.2080 },
+      "country": "Canada",
+      "region": "Québec",
+      "role": "exploration_location",
+      "period": "1603-1635 CE",
+      "manuscript": "champlain_oeuvres",
+      "significance": "Founded Québec City in 1608, explored and mapped New France",
+      "manuscript_count": 1
+    }
+  ],
+  "1826 CE": [
+    {
+      "event": "Charles-Honoré Laverdière birth",
+      "location": "Château-Richer",
+      "modern_name": "Château-Richer, Québec, Canada",
+      "coordinates": { "latitude": 47.0333, "longitude": -70.9333 },
+      "country": "Canada",
+      "region": "Québec",
+      "role": "editor_origin",
+      "period": "1826 CE",
+      "manuscript": "champlain_oeuvres",
+      "editor": "Charles-Honoré Laverdière (1826-1873)",
+      "manuscript_count": 1
+    }
+  ],
+  "1870 CE": [
+    {
+      "event": "Oeuvres de Champlain published (2nd edition)",
+      "location": "Québec",
+      "modern_name": "Québec City, Canada",
+      "coordinates": { "latitude": 46.8139, "longitude": -71.2080 },
+      "country": "Canada",
+      "region": "Québec",
+      "role": "publication_location",
+      "period": "1870 CE",
+      "manuscript": "champlain_oeuvres",
+      "publisher": "G.E. Desbarats",
+      "editor": "Charles-Honoré Laverdière",
+      "edition": "2e édition",
+      "format": "5 volumes in 2, illustrated, facsimiles, 27 cm",
+      "language": "French",
+      "manuscript_count": 1
+    }
+  ],
+  "1170 CE": [
+    {
+      "event": "Gregory IX (Ugolino) birth",
+      "location": "Lazio region",
+      "modern_name": "Roma, Italy",
+      "coordinates": { "latitude": 41.9028, "longitude": 12.4964 },
+      "country": "Italy",
+      "region": "Lazio",
+      "role": "author_origin",
+      "period": "c. 1170 CE",
+      "manuscript": "decretalis_gregorii_ix",
+      "author": "Pope Gregory IX (Ugolino)",
+      "manuscript_count": 1
+    }
+  ],
+  "1230 CE": [
+    {
+      "event": "Decretalis Gregorii IX composition",
+      "location": "Rome",
+      "modern_name": "Roma, Italy",
+      "coordinates": { "latitude": 41.9028, "longitude": 12.4964 },
+      "country": "Italy",
+      "region": "Lazio",
+      "role": "original_composition_location",
+      "period": "1230 CE (reworked 1234)",
+      "manuscript": "decretalis_gregorii_ix",
+      "author": "Pope Gregory IX",
+      "work_type": "Canon law collection",
+      "manuscript_count": 1
+    }
+  ],
+  "1241 CE": [
+    {
+      "event": "First glosses on Decretalis by Bernardus",
+      "location": "Parma",
+      "modern_name": "Parma, Italy",
+      "coordinates": { "latitude": 44.8015, "longitude": 10.3279 },
+      "country": "Italy",
+      "region": "Emilia-Romagna",
+      "role": "scholarly_commentary_location",
+      "period": "1241-1243 CE",
+      "manuscript": "decretalis_gregorii_ix",
+      "scholar": "Bernardus of Parma (d. 1263)",
+      "manuscript_count": 1
+    }
+  ],
+  "1388 CE": [
+    {
+      "event": "Johannes Turrecremata birth",
+      "location": "Spain",
+      "modern_name": "Valladolid, Spain",
+      "coordinates": { "latitude": 41.6528, "longitude": -4.7245 },
+      "country": "Spain",
+      "region": "Castile and León",
+      "role": "author_origin",
+      "period": "1388 CE",
+      "manuscript": "turrecremata_quaestiones",
+      "author": "Johannes Turrecremata",
+      "manuscript_count": 1
+    }
+  ],
+  "1400 CE": [
+    {
+      "event": "Henrici Harp birth",
+      "location": "Erp",
+      "modern_name": "Erp, Netherlands",
+      "coordinates": { "latitude": 51.5997, "longitude": 5.6061 },
+      "country": "Netherlands",
+      "region": "North Brabant",
+      "role": "author_origin",
+      "period": "1400-1410 CE",
+      "manuscript": "henrici_harp_speculum",
+      "author": "Henrici Harp (mystic author and preacher)",
+      "manuscript_count": 1
+    }
+  ],
+  "1456 CE": [
+    {
+      "event": "Turrecremata becomes Abbot of Subiaco",
+      "location": "Subiaco",
+      "modern_name": "Subiaco, Italy",
+      "coordinates": { "latitude": 41.9253, "longitude": 13.0928 },
+      "country": "Italy",
+      "region": "Lazio",
+      "role": "ecclesiastical_center",
+      "period": "1456 CE",
+      "manuscript": "turrecremata_quaestiones",
+      "institution": "Monastery of Santa Scolastica",
+      "manuscript_count": 1
+    }
+  ],
+  "1465 CE": [
+    {
+      "event": "First printing press in Italy established at Subiaco",
+      "location": "Subiaco",
+      "modern_name": "Subiaco, Italy",
+      "coordinates": { "latitude": 41.9253, "longitude": 13.0928 },
+      "country": "Italy",
+      "region": "Lazio",
+      "role": "printing_innovation_location",
+      "period": "1465 CE",
+      "manuscript": "turrecremata_quaestiones",
+      "printers": "Konrad Sweynheim & Arnold Pannartz",
+      "patron": "Johannes Turrecremata",
+      "manuscript_count": 1
+    }
+  ],
+  "1474 CE": [
+    {
+      "event": "Henrici Harp Speculum aureum printed",
+      "location": "Mainz",
+      "modern_name": "Mainz, Germany",
+      "coordinates": { "latitude": 49.9929, "longitude": 8.2473 },
+      "country": "Germany",
+      "region": "Rhineland-Palatinate",
+      "role": "printing_location",
+      "period": "28 September 1474",
+      "manuscript": "henrici_harp_speculum",
+      "printer": "Peter Schoeffer",
+      "work": "Speculum aureum decem praeceptorum Die",
+      "printer_mark": "First printer's mark ever used (from 1462 Bible)",
+      "manuscript_count": 1
+    }
+  ],
+  "1478 CE": [
+    {
+      "event": "Decretalis Gregorii IX with glosses printed",
+      "location": "Basel",
+      "modern_name": "Basel, Switzerland",
+      "coordinates": { "latitude": 47.5596, "longitude": 7.5886 },
+      "country": "Switzerland",
+      "region": "Basel-Stadt",
+      "role": "printing_location",
+      "period": "19 August 1478",
+      "manuscript": "decretalis_gregorii_ix",
+      "printer": "Michael Wenszler (from Strasbourg)",
+      "work": "Decretalium libri V with Bernardus glosses",
+      "special_features": "Hebrew manuscript strips used in binding",
+      "manuscript_count": 1
+    }
+  ],
+  "1481 CE": [
+    {
+      "event": "Turrecremata works printed together",
+      "location": "Basel",
+      "modern_name": "Basel, Switzerland",
+      "coordinates": { "latitude": 47.5596, "longitude": 7.5886 },
+      "country": "Switzerland",
+      "region": "Basel-Stadt",
+      "role": "printing_location",
+      "period": "28 September 1481",
+      "manuscript": "turrecremata_quaestiones",
+      "printer": "Johann Amerbach (originally from Reutlingen)",
+      "works": ["Flos theologiae (Nicolaus de Byard)", "Quaestiones Evangelicorum (Turrecremata)"],
+      "manuscript_count": 1
+    }
+  ],
+  "1494 CE": [
+    {
+      "event": "Historia Alexandri magni printed",
+      "location": "Strasbourg",
+      "modern_name": "Strasbourg, France",
+      "coordinates": { "latitude": 48.5734, "longitude": 7.7521 },
+      "country": "France",
+      "region": "Grand Est",
+      "role": "printing_location",
+      "period": "26 May 1494",
+      "manuscript": "leo_archipresbyter_historia",
+      "printer": "Jordanus de Quedlinburg (Georg Husner)",
+      "work": "Historia Alexandri magni regis macedonie de preliis",
+      "reprint_of": "1489 and 1486 editions by same printer",
+      "manuscript_count": 1
+    }
+  ],
+  "1598 CE": [
+    {
+      "event": "Turrecremata volume rebound",
+      "location": "Louvain",
+      "modern_name": "Leuven, Belgium",
+      "coordinates": { "latitude": 50.8798, "longitude": 4.7005 },
+      "country": "Belgium",
+      "region": "Flemish Brabant",
+      "role": "bookbinding_location",
+      "period": "1598 CE",
+      "manuscript": "turrecremata_quaestiones",
+      "bookbinder": "Jacob Pandelaert's studio (I.P. monogram)",
+      "binding_features": "Yellow-ivory skin, blind-stamped panels, 12 portraits",
+      "manuscript_count": 1
+    }
+  ],
+  "1904 CE": [
+    {
+      "event": "Henrici Harp examined by H.B. Witton",
+      "location": "Hamilton",
+      "modern_name": "Hamilton, Ontario, Canada",
+      "coordinates": { "latitude": 43.2557, "longitude": -79.8711 },
+      "country": "Canada",
+      "region": "Ontario",
+      "role": "scholarly_examination",
+      "period": "December 1904",
+      "manuscripts": ["henrici_harp_speculum", "leo_archipresbyter_historia"],
+      "scholar": "Henry Buckingham Witton (1831-1921)",
+      "manuscript_count": 2
+    }
+  ],
+  "1950 CE": [
+    {
+      "event": "Barnett Collection acquisition",
+      "location": "London",
+      "modern_name": "London, Ontario, Canada",
+      "coordinates": { "latitude": 42.9849, "longitude": -81.2453 },
+      "country": "Canada",
+      "region": "Ontario",
+      "role": "final_collection_location",
+      "period": "20th century",
+      "manuscripts": [
+        { "name": "turrecremata_quaestiones", "number": "12704" },
+        { "name": "henrici_harp_speculum", "number": "12665" },
+        { "name": "gaufridus_de_trano_summa", "number": "unknown" },
+        { "name": "leo_archipresbyter_historia", "number": "unknown" },
+        { "name": "decretalis_gregorii_ix", "number": "unknown" }
+      ],
+      "collector": "John Davis Barnett",
+      "institution": "ARCC (Archives and Collections Centre), D.B. Weldon Library",
+      "manuscript_count": 5
+    }
+  ],
+  "2000 CE": [
+    {
+      "event": "Champlain's Oeuvres in University of Ottawa collection",
+      "location": "Ottawa",
+      "modern_name": "Ottawa, Ontario, Canada",
+      "coordinates": { "latitude": 45.4215, "longitude": -75.6972 },
+      "country": "Canada",
+      "region": "Ontario",
+      "role": "final_collection_location",
+      "period": "20th-21st century",
+      "manuscript": "champlain_oeuvres",
+      "institution": "University of Ottawa, Archives and Special Collections, Rare Books",
+      "identifier": "OCLC: (OCoLC)19884071",
+      "manuscript_count": 1
+    }
+  ]
+}
