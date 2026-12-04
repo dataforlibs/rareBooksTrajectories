@@ -401,6 +401,7 @@
         .book-filters::-webkit-scrollbar-thumb { background: #8b4513; border-radius: 4px; }
         .book-filters::-webkit-scrollbar-thumb:hover { background: #654321; }
     </style>
+<script data-goatcounter="https://dataforlibs.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
     <div id="container">
@@ -410,7 +411,7 @@
         <!-- Filter Section - Collapsible (starts collapsed) -->
         <div class="filter-section" id="filterSection">
             <div class="filter-header" onclick="toggleFilters()">
-                <span class="filter-title">🔍 FILTER BOOKS & LIBRARIES <span class="filter-count" id="filterCount">(15 books shown)</span></span>
+                <span class="filter-title">🔍 FILTER BOOKS & LIBRARIES <span class="filter-count" id="filterCount">(16 books shown)</span></span>
                 <span class="filter-toggle-icon" id="filterToggleIcon">▶</span>
             </div>
             
@@ -424,9 +425,9 @@
                     <div class="filter-group">
                         <h3>By Library</h3>
                         <div class="library-filters">
-                            <button class="filter-btn active" onclick="filterByLibrary('all')">All (15)</button>
+                            <button class="filter-btn active" onclick="filterByLibrary('all')">All (16)</button>
                             <button class="filter-btn" onclick="filterByLibrary('london')">London ON (5)</button>
-                            <button class="filter-btn" onclick="filterByLibrary('ottawa')">Ottawa (10)</button>
+                            <button class="filter-btn" onclick="filterByLibrary('ottawa')">Ottawa (11)</button>
                         </div>
                     </div>
                     
@@ -535,7 +536,7 @@
         async function loadData() {
             try {
                 const [journeyResponse, metadataResponse] = await Promise.all([
-                    fetch('barnett_incunabula_journeys.json'),
+                    fetch('barnett_incunabula_journeys_updated_3.json'),
                     fetch('barnett_incunabula_metadata.json')
                 ]);
                 

@@ -1779,9 +1779,9 @@ svg text {
         async function loadAllData() {
             try {
                 const [manuscriptsRes, metadataRes, italyLocsRes] = await Promise.all([
-                    fetch('data/comprehensive_manuscripts.json'),
-                    fetch('data/manuscript_metadata.json'),
-                    fetch('data/italian_locations.json')
+                    fetch('dataM/comprehensive_manuscripts.json'),
+                    fetch('dataM/manuscript_metadata.json'),
+                    fetch('dataM/italian_locations.json')
                 ]);
                 if (!manuscriptsRes.ok || !metadataRes.ok || !italyLocsRes.ok) throw new Error('Failed to fetch one or more data files');
                 comprehensiveManuscriptData = await manuscriptsRes.json();
